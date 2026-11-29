@@ -1,0 +1,21 @@
+{
+  "event_id": "25fa52decef30bc12f7ae5ef79f340bb93653d033b6d97e3ab88835c4b90c5df",
+  "schema_version": "1.0",
+  "source": "simulator",
+  "source_record_id": "42:normal:0",
+  "event_type": "synthetic",
+  "title": "Technology update 0",
+  "content": "The improvements are excellent",
+  "canonical_url": null,
+  "published_at": "2026-01-01T00:00:00Z",
+  "ingested_at": "2026-01-01T00:00:01Z",
+  "matched_topics": [
+    "Technology"
+  ],
+  "source_metadata": {
+    "fixture_sentiment": "positive",
+    "fixture_emotion": "delighted"
+  },
+  "is_synthetic": true,
+  "content_hash": "9731c9c526abe876fca97b26af06f50e6275ab690ee4a0921406149e52575793"
+}

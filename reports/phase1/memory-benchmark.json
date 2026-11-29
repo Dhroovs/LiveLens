@@ -1,0 +1,29 @@
+{
+  "measured_at_utc": "2026-11-29T07:42:52.518861+00:00",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "logical_cpus": 22,
+  "python": "3.13.14",
+  "batch_size": 250,
+  "seed": 42,
+  "scenario": "malformed",
+  "backend": "local",
+  "warmup_slots": 100,
+  "results": [
+    {
+      "generated_slots": 1000,
+      "records": 1100,
+      "seconds": 1.1464,
+      "events_per_second": 959.5,
+      "mean_validation_ms": 0.5339,
+      "mean_durable_ms": 169.2277,
+      "p95_durable_ms": 251.2654,
+      "p95_validation_ms": 0.9348,
+      "duplicates": 100,
+      "rejected": 300,
+      "accepted": 700,
+      "artifact_bytes": 652747,
+      "peak_python_bytes": 1235706
+    }
+  ]
+}

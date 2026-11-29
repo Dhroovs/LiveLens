@@ -1,0 +1,6 @@
+storage: local
+data_dir: data
+batch_size: 250
+workers: 4
+timeout: 8
+attempts: 3

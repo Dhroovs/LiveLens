@@ -1,0 +1,74 @@
+{
+  "dataset": "Synthetic fixtures",
+  "shape": [
+    1028,
+    14
+  ],
+  "parquet_shape": [
+    1028,
+    14
+  ],
+  "schema": {
+    "event_id": "str",
+    "schema_version": "str",
+    "source": "str",
+    "source_record_id": "str",
+    "event_type": "str",
+    "title": "str",
+    "content": "str",
+    "canonical_url": "str",
+    "source_metadata": "str",
+    "content_hash": "str",
+    "published_at": "datetime64[us, UTC]",
+    "ingested_at": "datetime64[us, UTC]",
+    "matched_topics": "object",
+    "is_synthetic": "bool"
+  },
+  "missing_values": {
+    "event_id": 0,
+    "schema_version": 0,
+    "source": 0,
+    "source_record_id": 0,
+    "event_type": 0,
+    "title": 0,
+    "content": 0,
+    "canonical_url": 1028,
+    "published_at": 0,
+    "ingested_at": 0,
+    "matched_topics": 0,
+    "source_metadata": 0,
+    "is_synthetic": 0,
+    "content_hash": 0
+  },
+  "stored_duplicates": 0,
+  "sources": {
+    "simulator": 1028
+  },
+  "topics": {
+    "Technology": 162,
+    "Cloud Computing": 146,
+    "Machine Learning": 146,
+    "Finance": 146,
+    "Cybersecurity": 145,
+    "Electric Vehicles": 144,
+    "Artificial Intelligence": 139
+  },
+  "quarantine": {
+    "JSONDecodeError": 4,
+    "ValidationError": 8
+  },
+  "publication_delay_seconds": {
+    "count": 1028.0,
+    "mean": 28712002.89845192,
+    "std": 295.29812276760237,
+    "min": 28711490.473691,
+    "25%": 28711747.161066,
+    "50%": 28712003.8523365,
+    "75%": 28712260.0893435,
+    "max": 28712490.290297
+  },
+  "size_bytes": {
+    "JSONL": 631612,
+    "Parquet": 114778
+  }
+}

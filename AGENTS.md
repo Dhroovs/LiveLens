@@ -1,0 +1,15 @@
+# LiveLens project instructions
+
+LiveLens is a portfolio project for social intelligence and data streaming. Read README.md, the current phase guide and the phase handoff before modifying architecture.
+
+1. Data ingestion and engineering foundation
+2. Kafka and PySpark streaming
+3. AI, ML, NLP and MLOps
+4. Orchestration, quality, observability and generative AI
+5. Dashboard, cloud deployment, testing and documentation
+
+Implement the authorized phase only. Keep the Python modules typed at their main boundaries and use clear names, bounded retries and isolated source failures. Keep Bash and PowerShell command differences explicit. Use the pinned dependencies on the documented Python version. Run Ruff lint, Ruff formatting checks and pytest. Keep offline tests deterministic and live verification opt-in. Report actual test and benchmark outcomes.
+
+Use approved public APIs, minimize source payloads, keep credentials in environment variables and leave generated live data outside Git. Bind development infrastructure to localhost. Obtain authorization for paid or cloud usage and remote pushes. Document semantics, trade-offs, failure modes and how to run each feature.
+
+Follow docs/design-system.md in Phase 5. Inspect the actual GSAP and Apple design skill references before designing the frontend, and account for accessibility, performance and reduced motion.

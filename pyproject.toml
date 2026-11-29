@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "livelens"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2,<3", "PyYAML>=6,<7", "pyarrow>=19", "boto3>=1,<2", "praw>=8,<9", "feedparser>=6,<7", "requests>=2,<3", "python-dotenv>=1,<2"]
+
+[project.scripts]
+livelens = "livelens.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["minio: requires running MinIO", "live: requires internet"]
+
+[tool.ruff]
+line-length = 100

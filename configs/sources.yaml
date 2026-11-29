@@ -1,0 +1,17 @@
+hackernews:
+  enabled: true
+  interval: 60
+  limit: 50
+rss:
+  enabled: true
+  interval: 300
+  filter_topics: false
+  limit: 30
+  feeds:
+    NASA: https://www.nasa.gov/rss/dyn/breaking_news.rss
+    Python Insider: https://blog.python.org/rss.xml
+reddit:
+  enabled: true
+  interval: 120
+  limit: 30
+  subreddits: [technology, MachineLearning]
