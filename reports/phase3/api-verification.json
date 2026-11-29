@@ -1,0 +1,11 @@
+{
+  "openapi_status": 200,
+  "mlflow_health": 200,
+  "inference_status": 200,
+  "validation_status": 422,
+  "models": [
+    "vader",
+    "logistic"
+  ],
+  "mlflow_experiments": 6
+}

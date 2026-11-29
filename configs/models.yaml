@@ -1,0 +1,25 @@
+tweeteval: 4fbd22cd78421f05b1ecdb4fc5725bc7a7bd8f66
+sentiment:
+  name: cardiffnlp/twitter-roberta-base-sentiment-latest
+  revision: 3216a57f2a0d9c45a2e6c20157c20c49fb4bf9c7
+  weight: pytorch_model.bin
+emotion:
+  name: SamLowe/roberta-base-go_emotions
+  revision: d75048347613a25d77de8cf6412eaae9fa7b26be
+  weight: model.safetensors
+embedding:
+  name: sentence-transformers/all-MiniLM-L6-v2
+  revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+  weight: model.safetensors
+ner:
+  name: dslim/bert-base-NER
+  revision: d1a3e8f13f8c3566299d95fcfc9a8d2382a9affc
+  weight: model.safetensors
+tiny:
+  name: prajjwal1/bert-tiny
+  revision: 6f75de8b60a9f8a2fdf7b69cbd86d9e64bcb3837
+  weight: pytorch_model.bin
+multilingual:
+  name: cardiffnlp/twitter-xlm-roberta-base-sentiment
+  revision: f2f1202b1bdeb07342385c3f807f9c07cd8f5cf8
+  weight: pytorch_model.bin

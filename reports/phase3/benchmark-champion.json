@@ -1,0 +1,32 @@
+[
+  {
+    "events": 100,
+    "profile": "lightweight",
+    "seconds": 2.6799733100001504,
+    "events_per_second": 37.31380444232648,
+    "model_setup_seconds": 6.5415631650000705,
+    "first_event_ms": 216.4864240000952,
+    "persistence_seconds": 0.6476245800001834,
+    "stored_predictions": 500,
+    "failed_tasks": 0,
+    "rss_bytes_at_end": 565092352,
+    "p50_ms": 18.076760999974795,
+    "p95_ms": 22.162206000075457,
+    "p99_ms": 31.134439999959795
+  },
+  {
+    "events": 1000,
+    "profile": "lightweight",
+    "seconds": 26.95112065400008,
+    "events_per_second": 37.104208497971314,
+    "model_setup_seconds": 6.5415631650000705,
+    "first_event_ms": 18.529745000023468,
+    "persistence_seconds": 10.57644322300007,
+    "stored_predictions": 5000,
+    "failed_tasks": 0,
+    "rss_bytes_at_end": 562249728,
+    "p50_ms": 15.909684000007474,
+    "p95_ms": 21.356561999937185,
+    "p99_ms": 25.118419999898833
+  }
+]

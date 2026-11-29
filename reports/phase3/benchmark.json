@@ -1,0 +1,47 @@
+[
+  {
+    "events": 100,
+    "profile": "lightweight",
+    "seconds": 4.927381905000061,
+    "events_per_second": 20.294753264106642,
+    "model_setup_seconds": 7.1022458280000365,
+    "first_event_ms": 568.5673340000221,
+    "persistence_seconds": 3.226254154000003,
+    "stored_predictions": 400,
+    "failed_tasks": 0,
+    "rss_bytes_at_end": 520957952,
+    "p50_ms": 9.224237000012181,
+    "p95_ms": 30.210061000047972,
+    "p99_ms": 52.33592799993403
+  },
+  {
+    "events": 1000,
+    "profile": "lightweight",
+    "seconds": 25.652151744000093,
+    "events_per_second": 38.983084537299874,
+    "model_setup_seconds": 7.1022458280000365,
+    "first_event_ms": 11.140734999912638,
+    "persistence_seconds": 21.65325425499975,
+    "stored_predictions": 4000,
+    "failed_tasks": 0,
+    "rss_bytes_at_end": 520957952,
+    "p50_ms": 3.3173880000276768,
+    "p95_ms": 9.95670899999368,
+    "p99_ms": 15.217092000057164
+  },
+  {
+    "events": 10000,
+    "profile": "lightweight",
+    "seconds": 315.3941535690001,
+    "events_per_second": 31.70635817703025,
+    "model_setup_seconds": 7.1022458280000365,
+    "first_event_ms": 3.386559999967176,
+    "persistence_seconds": 287.4257612809989,
+    "stored_predictions": 40000,
+    "failed_tasks": 0,
+    "rss_bytes_at_end": 521977856,
+    "p50_ms": 2.4645279999049308,
+    "p95_ms": 6.138808000059726,
+    "p99_ms": 8.609580999973332
+  }
+]

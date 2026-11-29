@@ -1,0 +1,7 @@
+dataset: tweeteval-sentiment
+seed: 42
+classical_train_size: 12000
+held_out_size: 600
+tiny_train_size: 600
+tiny_epochs: 2
+token_limit: 96

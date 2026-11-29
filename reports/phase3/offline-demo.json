@@ -1,0 +1,410 @@
+{
+  "dataset": "authored synthetic retrieval judgments and controlled time-series fixtures",
+  "batch_id": "0be9677be83db86f714c6b6eb024c772092121500b30ece5d9159097b318ab8f",
+  "stored_predictions": 108,
+  "duplicate_retry_writes": 0,
+  "task_statuses": {
+    "aspects": {
+      "ok": 12
+    },
+    "embedding": {
+      "ok": 12
+    },
+    "emotions": {
+      "ok": 12
+    },
+    "entities": {
+      "ok": 12
+    },
+    "keywords": {
+      "ok": 12
+    },
+    "language": {
+      "ok": 12
+    },
+    "sentiment": {
+      "ok": 23,
+      "review": 13
+    }
+  },
+  "retrieval_details": [
+    {
+      "domain": "pricing",
+      "precision_at_4": 1.0,
+      "recall_at_4": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "domain": "charging",
+      "precision_at_4": 1.0,
+      "recall_at_4": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "domain": "security",
+      "precision_at_4": 1.0,
+      "recall_at_4": 1.0,
+      "reciprocal_rank": 1.0
+    }
+  ],
+  "retrieval_mean": {
+    "precision_at_4": 1.0,
+    "recall_at_4": 1.0,
+    "reciprocal_rank": 1.0
+  },
+  "topics": {
+    "method": "k-means on normalized embeddings",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "silhouette": 0.24930157460962243,
+    "clusters": [
+      {
+        "cluster": 0,
+        "size": 4,
+        "daily_counts": {
+          "2026-11-29": 4
+        },
+        "events": [
+          "a785dc95575029080553c0d172ade777ca02b8a71566cdaf4a5b372f61d9a09d",
+          "f135c984d98df766d53b60d14f9d86fe3e9238a1b0152b126cf437da43dd1bc4",
+          "e8888b0d3dbc79af93d5a3425b900a9617e64dc33b00be80a97723af5154b02e",
+          "84925c8b425b312f6c7a680d94a1df02857dcf7816706459b8da5c10026452d3"
+        ],
+        "configured_topic_hints": [
+          [
+            "charging",
+            4
+          ]
+        ]
+      },
+      {
+        "cluster": 1,
+        "size": 4,
+        "daily_counts": {
+          "2026-11-29": 4
+        },
+        "events": [
+          "75c06e5a944c4f61c1a39b993964f9dad0248b19e72479ba3aab146662a39511",
+          "faa1afc663b989d08bb3771daf63148fb6e2a5fca98f2651d843a9203843f388",
+          "962249737de7447192e58a4c78e28c7871b7eda24f0f6a669787056e9b8b1e88",
+          "818bd6072809df16dca8d32512d1d6b25d88e5666513f430b61774b031f77333"
+        ],
+        "configured_topic_hints": [
+          [
+            "pricing",
+            4
+          ]
+        ]
+      },
+      {
+        "cluster": 2,
+        "size": 4,
+        "daily_counts": {
+          "2026-11-29": 4
+        },
+        "events": [
+          "422a8015cc3639d3ffc71df58a863c5ac5940dd6c41f478ab99b176040045fa9",
+          "7887381be7bf32f071448ceb4e1bf857aabd537fb64a35237faf1cbfede4d428",
+          "a9e5b8b3ece8aef3d25dde4da1e60a8a922c2585b41e5b88c9de182b38485753",
+          "c822640aeca0425bbb33db065f924a15ab55043e62866957f33826970b16c6ce"
+        ],
+        "configured_topic_hints": [
+          [
+            "security",
+            4
+          ]
+        ]
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "index": 51,
+      "value": 46.0,
+      "expected": 39.625,
+      "z": 1.665504986784035,
+      "isolation": -0.0005023572063410642,
+      "rolling_alert": false,
+      "isolation_alert": true
+    },
+    {
+      "index": 60,
+      "value": 74.0,
+      "expected": 39.625,
+      "z": 8.980664144423718,
+      "isolation": -0.0005023572063410642,
+      "rolling_alert": true,
+      "isolation_alert": true
+    },
+    {
+      "index": 63,
+      "value": 46.0,
+      "expected": 39.625,
+      "z": 1.665504986784035,
+      "isolation": -0.0005023572063410642,
+      "rolling_alert": false,
+      "isolation_alert": true
+    },
+    {
+      "index": 69,
+      "value": 34.0,
+      "expected": 39.625,
+      "z": -1.469563223632972,
+      "isolation": -0.018951989327564367,
+      "rolling_alert": false,
+      "isolation_alert": true
+    },
+    {
+      "index": 74,
+      "value": 89.0,
+      "expected": 39.625,
+      "z": 12.899499407444976,
+      "isolation": -0.0005023572063410642,
+      "rolling_alert": true,
+      "isolation_alert": true
+    },
+    {
+      "index": 75,
+      "value": 46.0,
+      "expected": 39.625,
+      "z": 1.665504986784035,
+      "isolation": -0.0005023572063410642,
+      "rolling_alert": false,
+      "isolation_alert": true
+    },
+    {
+      "index": 82,
+      "value": 34.0,
+      "expected": 39.625,
+      "z": -1.469563223632972,
+      "isolation": -0.018951989327564367,
+      "rolling_alert": false,
+      "isolation_alert": true
+    }
+  ],
+  "anomaly_quality": {
+    "rolling_alert": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "isolation_alert": {
+      "precision": 0.2857142857142857,
+      "recall": 1.0
+    }
+  },
+  "forecast": {
+    "train": 67,
+    "rolling_test": 23,
+    "methods": {
+      "last-value": {
+        "mae": 5.826086956521739,
+        "rmse": 13.380712920501267,
+        "forecast": [
+          43.0,
+          43.0,
+          43.0,
+          43.0,
+          43.0
+        ],
+        "empirical_residual_band": [
+          37.2,
+          48.8
+        ]
+      },
+      "exponential-smoothing": {
+        "mae": 6.853792710098557,
+        "rmse": 11.853863905050634,
+        "forecast": [
+          42.98785306139838,
+          42.98785306139838,
+          42.98785306139838,
+          42.98785306139838,
+          42.98785306139838
+        ],
+        "empirical_residual_band": [
+          33.47360306987505,
+          52.50210305292172
+        ]
+      }
+    }
+  },
+  "drift": {
+    "reference": 30,
+    "current": 30,
+    "metrics": {
+      "source": {
+        "total_variation": 0.0,
+        "flag": false
+      },
+      "language": {
+        "total_variation": 0.0,
+        "flag": false
+      },
+      "label": {
+        "total_variation": 1.0,
+        "flag": true
+      },
+      "status": {
+        "total_variation": 0.0,
+        "flag": false
+      },
+      "model": {
+        "total_variation": 0.0,
+        "flag": false
+      }
+    }
+  },
+  "feedback_id": "6a19ff83a3d334927a5e8ff5d0d4a3ae1096393f59919793caab274858f07ff6",
+  "examples": [
+    {
+      "model": "clause-vader",
+      "task": "aspects",
+      "label": null,
+      "output": {
+        "items": [
+          {
+            "aspect": "price",
+            "label": "neutral",
+            "compound": 0.0,
+            "method": "explicit-mention-clause"
+          }
+        ]
+      }
+    },
+    {
+      "model": "SamLowe/roberta-base-go_emotions",
+      "task": "emotions",
+      "label": null,
+      "output": {
+        "items": [
+          {
+            "label": "neutral",
+            "score": 0.6448343396186829
+          }
+        ]
+      }
+    },
+    {
+      "model": "dslim/bert-base-NER",
+      "task": "entities",
+      "label": null,
+      "output": {
+        "items": [
+          {
+            "text": "AI",
+            "type": "MISC",
+            "start": 8,
+            "end": 10,
+            "normalized": "ai",
+            "score": 0.6337591409683228
+          }
+        ],
+        "offset_basis": "normalized input"
+      }
+    },
+    {
+      "model": "clause-vader",
+      "task": "aspects",
+      "label": null,
+      "output": {
+        "items": [
+          {
+            "aspect": "camera",
+            "label": "positive",
+            "compound": 0.3612,
+            "method": "explicit-mention-clause"
+          },
+          {
+            "aspect": "battery",
+            "label": "negative",
+            "compound": -0.4588,
+            "method": "explicit-mention-clause"
+          },
+          {
+            "aspect": "price",
+            "label": "negative",
+            "compound": -0.4588,
+            "method": "explicit-mention-clause"
+          }
+        ]
+      }
+    },
+    {
+      "model": "SamLowe/roberta-base-go_emotions",
+      "task": "emotions",
+      "label": null,
+      "output": {
+        "items": [
+          {
+            "label": "disgust",
+            "score": 0.40728941559791565
+          }
+        ]
+      }
+    },
+    {
+      "model": "dslim/bert-base-NER",
+      "task": "entities",
+      "label": null,
+      "output": {
+        "items": [
+          {
+            "text": "AI",
+            "type": "MISC",
+            "start": 57,
+            "end": 59,
+            "normalized": "ai",
+            "score": 0.9981340765953064
+          }
+        ],
+        "offset_basis": "normalized input"
+      }
+    },
+    {
+      "model": "clause-vader",
+      "task": "aspects",
+      "label": null,
+      "output": {
+        "items": [
+          {
+            "aspect": "price",
+            "label": "neutral",
+            "compound": 0.0,
+            "method": "explicit-mention-clause"
+          }
+        ]
+      }
+    },
+    {
+      "model": "SamLowe/roberta-base-go_emotions",
+      "task": "emotions",
+      "label": null,
+      "output": {
+        "items": [
+          {
+            "label": "disappointment",
+            "score": 0.6073458194732666
+          }
+        ]
+      }
+    },
+    {
+      "model": "dslim/bert-base-NER",
+      "task": "entities",
+      "label": null,
+      "output": {
+        "items": [
+          {
+            "text": "AI",
+            "type": "MISC",
+            "start": 24,
+            "end": 26,
+            "normalized": "ai",
+            "score": 0.9973026514053345
+          }
+        ],
+        "offset_basis": "normalized input"
+      }
+    }
+  ],
+  "embedding_run_id": "73333483ae034ebf90c153339f6fc8f7"
+}

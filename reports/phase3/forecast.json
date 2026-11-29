@@ -1,0 +1,39 @@
+{
+  "population": "synthetic fixture",
+  "train": 67,
+  "rolling_test": 23,
+  "methods": {
+    "last-value": {
+      "mae": 5.826086956521739,
+      "rmse": 13.380712920501267,
+      "forecast": [
+        43.0,
+        43.0,
+        43.0,
+        43.0,
+        43.0
+      ],
+      "empirical_residual_band": [
+        37.2,
+        48.8
+      ]
+    },
+    "exponential-smoothing": {
+      "mae": 6.853792710098557,
+      "rmse": 11.853863905050634,
+      "forecast": [
+        42.98785306139838,
+        42.98785306139838,
+        42.98785306139838,
+        42.98785306139838,
+        42.98785306139838
+      ],
+      "empirical_residual_band": [
+        33.47360306987505,
+        52.50210305292172
+      ]
+    }
+  },
+  "run_id": "cd56ef8afee741c9a2c298974af1a799",
+  "analysis_id": "00c3769d1b9f0a92595ddc9f42c3eed5f42229947c0b74a53ff4e99180281ca0"
+}

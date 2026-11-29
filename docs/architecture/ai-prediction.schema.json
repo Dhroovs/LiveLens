@@ -1,0 +1,144 @@
+{
+  "properties": {
+    "enrichment_schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Enrichment Schema Version",
+      "type": "string"
+    },
+    "prediction_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Prediction Id",
+      "type": "string"
+    },
+    "event_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "task": {
+      "title": "Task",
+      "type": "string"
+    },
+    "model": {
+      "title": "Model",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    },
+    "revision": {
+      "title": "Revision",
+      "type": "string"
+    },
+    "inferred_at": {
+      "format": "date-time",
+      "title": "Inferred At",
+      "type": "string"
+    },
+    "duration_ms": {
+      "minimum": 0,
+      "title": "Duration Ms",
+      "type": "number"
+    },
+    "label": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Label"
+    },
+    "confidence": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confidence"
+    },
+    "calibrated_confidence": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Calibrated Confidence"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "review",
+        "unavailable",
+        "error"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "language": {
+      "title": "Language",
+      "type": "string"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "topics": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Topics",
+      "type": "array"
+    },
+    "event_time": {
+      "format": "date-time",
+      "title": "Event Time",
+      "type": "string"
+    },
+    "is_synthetic": {
+      "title": "Is Synthetic",
+      "type": "boolean"
+    },
+    "output": {
+      "additionalProperties": true,
+      "title": "Output",
+      "type": "object"
+    }
+  },
+  "required": [
+    "prediction_id",
+    "event_id",
+    "task",
+    "model",
+    "version",
+    "revision",
+    "inferred_at",
+    "duration_ms",
+    "status",
+    "language",
+    "source",
+    "topics",
+    "event_time",
+    "is_synthetic",
+    "output"
+  ],
+  "title": "Prediction",
+  "type": "object"
+}

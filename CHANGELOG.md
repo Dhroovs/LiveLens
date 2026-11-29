@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Add the independent Kafka enrichment worker, versioned prediction warehouse and enriched Silver Parquet.
+- Add genuine TweetEval training, calibration, transformer evaluation, compact fine-tuning and MLflow.
+- Add exact pgvector search, language and aspect routing, entity and emotion inference, monitoring, feedback and the local FastAPI lab.
+- Add controlled forecasting, anomaly, ONNX and embedding benchmarks with Phase 4 evidence contracts.
+
 ## 0.2.0
 
 - Add Kafka outbox publication, topic administration, inspection and isolated replay.

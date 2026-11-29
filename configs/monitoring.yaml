@@ -1,0 +1,5 @@
+reference_minimum: 20
+categorical_total_variation: 0.20
+ks_effect_floor: 0.20
+ks_p_value: 0.05
+volume_z_threshold: 3.0

@@ -14,4 +14,6 @@ Use approved public APIs, minimize source payloads, keep credentials in environm
 
 Phase 2 keeps the Phase 1 Bronze archive and adds a Kafka acknowledgement boundary. Read docs/phases/phase-2.md and docs/phases/phase-3-handoff.md before modifying streaming. Keep Kafka namespace, Spark checkpoint identity and PostgreSQL receipts aligned. Use the Phase 2 dependency lock for all-streaming tests. Keep optional infrastructure tests isolated and preserve state and volumes across shutdown.
 
+Phase 3 consumes Phase 2 validated events through an independent worker. Read docs/phases/phase-3.md, docs/architecture/responsible-ai.md and docs/phases/phase-4-handoff.md before changing intelligence or retrieval. Keep the AI Alembic history separate. Preserve prediction IDs, upstream model revision, artifact hashes and training split provenance. Never commit corpus text, model weights or generated live data. Use the Phase 3 dependency lock for AI tests and run pretrained tests only against explicitly cached artifacts.
+
 Follow docs/design-system.md in Phase 5. Inspect the actual GSAP and Apple design skill references before designing the frontend, and account for accessibility, performance and reduced motion.

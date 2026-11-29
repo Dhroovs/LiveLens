@@ -78,6 +78,9 @@ def parser():
     from livelens.streaming.commands import register
 
     register(commands, replay, bench)
+    from livelens.ai.commands import register as register_ai
+
+    register_ai(commands)
     return root
 
 
@@ -192,6 +195,10 @@ def main(argv=None):
 
 
 def execute(args, cli):
+    if args.command == "ai":
+        from livelens.ai.commands import run
+
+        return run(args, print_json)
     from livelens.streaming.commands import run_command, selected
 
     if selected(args):

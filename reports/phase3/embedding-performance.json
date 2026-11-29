@@ -1,0 +1,61 @@
+{
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "model_load_seconds": 5.46702859800007,
+  "maximum_batch": 32,
+  "batch_timings": [
+    {
+      "texts": 1,
+      "mean_seconds": 0.10463506066669954,
+      "embeddings_per_second": 9.557026044887202,
+      "float32_bytes": 1536
+    },
+    {
+      "texts": 16,
+      "mean_seconds": 0.07877022766676116,
+      "embeddings_per_second": 203.12242929763113,
+      "float32_bytes": 24576
+    },
+    {
+      "texts": 128,
+      "mean_seconds": 0.3679362186666519,
+      "embeddings_per_second": 347.88638222095574,
+      "float32_bytes": 196608
+    }
+  ],
+  "data": "authored synthetic examples",
+  "threshold": 0.75,
+  "paraphrase_threshold_agreement": 0.6666666666666666,
+  "pairs": [
+    {
+      "pair": 1,
+      "same_claim": true,
+      "cosine": 0.8665102860190179
+    },
+    {
+      "pair": 2,
+      "same_claim": true,
+      "cosine": 0.610546480780249
+    },
+    {
+      "pair": 3,
+      "same_claim": true,
+      "cosine": 0.6212907356564893
+    },
+    {
+      "pair": 4,
+      "same_claim": false,
+      "cosine": 0.3191743884823386
+    },
+    {
+      "pair": 5,
+      "same_claim": false,
+      "cosine": 0.5397181392705747
+    },
+    {
+      "pair": 6,
+      "same_claim": false,
+      "cosine": 0.2644621984649142
+    }
+  ],
+  "run_id": "1fcefdc7e5704134a7830b99d826e1f8"
+}

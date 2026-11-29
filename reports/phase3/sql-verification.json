@@ -1,0 +1,152 @@
+[
+  {
+    "query": 1,
+    "name": "Sentiment by configured topic",
+    "returned_rows": 8
+  },
+  {
+    "query": 2,
+    "name": "Daily sentiment by model",
+    "returned_rows": 8
+  },
+  {
+    "query": 3,
+    "name": "Sentiment by source",
+    "returned_rows": 3
+  },
+  {
+    "query": 4,
+    "name": "Emotion scores and counts",
+    "returned_rows": 6
+  },
+  {
+    "query": 5,
+    "name": "Entity frequencies",
+    "returned_rows": 4
+  },
+  {
+    "query": 6,
+    "name": "Aspect sentiment",
+    "returned_rows": 8
+  },
+  {
+    "query": 7,
+    "name": "Negative sentiment momentum",
+    "returned_rows": 3
+  },
+  {
+    "query": 8,
+    "name": "Configured topic growth",
+    "returned_rows": 3
+  },
+  {
+    "query": 9,
+    "name": "Keyword acceleration",
+    "returned_rows": 67
+  },
+  {
+    "query": 10,
+    "name": "Sentiment model disagreements",
+    "returned_rows": 8
+  },
+  {
+    "query": 11,
+    "name": "Review rate by model version",
+    "returned_rows": 3
+  },
+  {
+    "query": 12,
+    "name": "Prediction coverage by stage",
+    "returned_rows": 7
+  },
+  {
+    "query": 13,
+    "name": "Stage latency percentiles",
+    "returned_rows": 7
+  },
+  {
+    "query": 14,
+    "name": "Sentiment model label shares",
+    "returned_rows": 8
+  },
+  {
+    "query": 15,
+    "name": "Unavailable stage frequency",
+    "returned_rows": 0
+  },
+  {
+    "query": 16,
+    "name": "Feedback correction rates",
+    "returned_rows": 0
+  },
+  {
+    "query": 17,
+    "name": "Language coverage",
+    "returned_rows": 1
+  },
+  {
+    "query": 18,
+    "name": "Prediction distribution across observed days",
+    "returned_rows": 3
+  },
+  {
+    "query": 19,
+    "name": "Pending publication batches",
+    "returned_rows": 0
+  },
+  {
+    "query": 20,
+    "name": "Latest prediction timestamps",
+    "returned_rows": 7
+  },
+  {
+    "query": 21,
+    "name": "Positive-to-negative sentiment ratio",
+    "returned_rows": 3
+  },
+  {
+    "query": 22,
+    "name": "Source contribution without double counting models",
+    "returned_rows": 1
+  },
+  {
+    "query": 23,
+    "name": "Embedding coverage and dimensionality",
+    "returned_rows": 1
+  },
+  {
+    "query": 24,
+    "name": "Entity co-occurrence",
+    "returned_rows": 2
+  },
+  {
+    "query": 25,
+    "name": "Confidence and review buckets",
+    "returned_rows": 10
+  },
+  {
+    "query": 26,
+    "name": "Feedback recency",
+    "returned_rows": 0
+  },
+  {
+    "query": 27,
+    "name": "Synthetic and live separation",
+    "returned_rows": 1
+  },
+  {
+    "query": 28,
+    "name": "Anomaly counts by analysis run",
+    "returned_rows": 1
+  },
+  {
+    "query": 29,
+    "name": "Forecast backtest errors by method",
+    "returned_rows": 2
+  },
+  {
+    "query": 30,
+    "name": "Drift metrics by monitored field",
+    "returned_rows": 7
+  }
+]

@@ -3,6 +3,7 @@
 import io
 import json
 import os
+import tempfile
 from pathlib import Path
 from typing import Protocol
 
@@ -29,13 +30,23 @@ class LocalSink:
 
     def write(self, key, data):
         path = self.root / key
+        if os.name == "nt":
+            absolute = str(path.resolve())
+            if not absolute.startswith("\\\\?\\"):
+                prefix = "\\\\?\\UNC\\" if absolute.startswith("\\\\") else "\\\\?\\"
+                path = Path(prefix + (absolute.removeprefix("\\\\")))
         path.parent.mkdir(parents=True, exist_ok=True)
-        temp = path.with_suffix(path.suffix + ".tmp")
-        with temp.open("wb") as handle:
-            handle.write(data)
-            handle.flush()
-            os.fsync(handle.fileno())
-        temp.replace(path)
+        with tempfile.NamedTemporaryFile(dir=path.parent, suffix=".tmp", delete=False) as handle:
+            temp = Path(handle.name)
+            try:
+                handle.write(data)
+                handle.flush()
+                os.fsync(handle.fileno())
+                handle.close()
+                temp.replace(path)
+            finally:
+                handle.close()
+                temp.unlink(missing_ok=True)
 
 
 class ObjectSink:

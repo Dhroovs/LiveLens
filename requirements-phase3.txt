@@ -1,0 +1,9 @@
+-r requirements-phase2.txt
+scikit-learn==1.7.2
+vaderSentiment==3.3.2
+skops==0.13.0
+mlflow==3.18.0
+fastapi==0.123.0
+uvicorn==0.38.0
+langdetect==1.0.9
+pgvector==0.4.2

@@ -1,0 +1,36 @@
+{
+  "enrichment_schema_version": "1.0",
+  "prediction_id": "bc0c56fa218b7efc4476aae2730b546fd70ebbc12df94e6ce0a45323831d0c8c",
+  "event_id": "06192af2b1b62fa77701c51dfcb3f48ccf0751a4b351519cff702d0b62417def",
+  "task": "aspects",
+  "model": "clause-vader",
+  "version": "1.0",
+  "revision": "1.0",
+  "inferred_at": "2026-11-29T16:14:46.520203Z",
+  "duration_ms": 0.5708460000732885,
+  "label": null,
+  "confidence": null,
+  "calibrated_confidence": null,
+  "status": "ok",
+  "language": "en",
+  "source": "simulator",
+  "topics": [],
+  "event_time": "2026-11-29T16:14:46.284841Z",
+  "is_synthetic": true,
+  "output": {
+    "items": [
+      {
+        "aspect": "camera",
+        "label": "positive",
+        "compound": 0.5719,
+        "method": "explicit-mention-clause"
+      },
+      {
+        "aspect": "battery",
+        "label": "negative",
+        "compound": -0.4588,
+        "method": "explicit-mention-clause"
+      }
+    ]
+  }
+}

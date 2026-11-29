@@ -1,0 +1,57 @@
+{
+  "namespace": "phase3-b038fcc13d26",
+  "events": 12,
+  "predictions": 108,
+  "status_counts": [
+    [
+      "aspects",
+      "ok",
+      12
+    ],
+    [
+      "embedding",
+      "ok",
+      12
+    ],
+    [
+      "emotions",
+      "ok",
+      12
+    ],
+    [
+      "entities",
+      "ok",
+      12
+    ],
+    [
+      "keywords",
+      "ok",
+      12
+    ],
+    [
+      "language",
+      "ok",
+      12
+    ],
+    [
+      "sentiment",
+      "ok",
+      23
+    ],
+    [
+      "sentiment",
+      "review",
+      13
+    ]
+  ],
+  "enriched_records": 108,
+  "second_pass_writes": 0,
+  "pgvector": "0.6.0",
+  "filtered_search": {
+    "pricing": 4,
+    "charging": 4,
+    "security": 4
+  },
+  "spark_enriched_parquet_rows_read": 216,
+  "spark_enriched_parquet_columns": 16
+}

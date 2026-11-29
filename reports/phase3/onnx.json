@@ -1,0 +1,16 @@
+{
+  "examples": 600,
+  "batch_size": 32,
+  "weights_bytes": 365676,
+  "onnx_bytes": 365898,
+  "original_accuracy": 0.565,
+  "onnx_accuracy": 0.565,
+  "prediction_agreement": 1.0,
+  "max_absolute_probability_error": 8.738822032672289e-08,
+  "scikit_head_p50_batch_ms": 0.4342459999406856,
+  "scikit_head_p95_batch_ms": 0.6097390000604711,
+  "onnx_head_p50_batch_ms": 0.4986829999324982,
+  "onnx_head_p95_batch_ms": 0.6554858999606945,
+  "scope": "Numeric heads only; excludes shared text vectorization, densification, and calibration",
+  "run_id": "66cd6c64aeaf482684bbe4dbcfd636ea"
+}

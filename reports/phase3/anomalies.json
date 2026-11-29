@@ -1,0 +1,70 @@
+{
+  "population": "synthetic fixture",
+  "alerts": [
+    {
+      "index": 51,
+      "value": 46.0,
+      "expected": 39.625,
+      "z": 1.665504986784035,
+      "isolation": -0.0005023572063410642,
+      "rolling_alert": false,
+      "isolation_alert": true
+    },
+    {
+      "index": 60,
+      "value": 74.0,
+      "expected": 39.625,
+      "z": 8.980664144423718,
+      "isolation": -0.0005023572063410642,
+      "rolling_alert": true,
+      "isolation_alert": true
+    },
+    {
+      "index": 63,
+      "value": 46.0,
+      "expected": 39.625,
+      "z": 1.665504986784035,
+      "isolation": -0.0005023572063410642,
+      "rolling_alert": false,
+      "isolation_alert": true
+    },
+    {
+      "index": 69,
+      "value": 34.0,
+      "expected": 39.625,
+      "z": -1.469563223632972,
+      "isolation": -0.018951989327564367,
+      "rolling_alert": false,
+      "isolation_alert": true
+    },
+    {
+      "index": 74,
+      "value": 89.0,
+      "expected": 39.625,
+      "z": 12.899499407444976,
+      "isolation": -0.0005023572063410642,
+      "rolling_alert": true,
+      "isolation_alert": true
+    },
+    {
+      "index": 75,
+      "value": 46.0,
+      "expected": 39.625,
+      "z": 1.665504986784035,
+      "isolation": -0.0005023572063410642,
+      "rolling_alert": false,
+      "isolation_alert": true
+    },
+    {
+      "index": 82,
+      "value": 34.0,
+      "expected": 39.625,
+      "z": -1.469563223632972,
+      "isolation": -0.018951989327564367,
+      "rolling_alert": false,
+      "isolation_alert": true
+    }
+  ],
+  "run_id": "c6199ef5b3b14ea8aea4ec1a1fedde08",
+  "analysis_id": "50052287272ba2810aa2c87e2920cfdd3a98dca06453ee70c3df0a8faf59b4f8"
+}

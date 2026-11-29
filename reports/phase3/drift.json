@@ -1,0 +1,38 @@
+{
+  "reference": 30,
+  "current": 30,
+  "metrics": {
+    "source": {
+      "total_variation": 0.0,
+      "flag": false
+    },
+    "language": {
+      "total_variation": 0.0,
+      "flag": false
+    },
+    "label": {
+      "total_variation": 1.0,
+      "flag": true
+    },
+    "status": {
+      "total_variation": 0.0,
+      "flag": false
+    },
+    "model": {
+      "total_variation": 0.0,
+      "flag": false
+    },
+    "confidence": {
+      "ks_statistic": 1.0,
+      "p_value": 1.6911233892144742e-17,
+      "flag": true
+    },
+    "duration": {
+      "ks_statistic": 0.0,
+      "p_value": 1.0,
+      "flag": false
+    }
+  },
+  "run_id": "b18d4a8eb0a24cd38b1031dfa17419fb",
+  "analysis_id": "c474416a53da7f5af8d83ca15774de342254f0e70dfdeeb9ea3a7c25f80bca7f"
+}

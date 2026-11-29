@@ -1,0 +1,56 @@
+{
+  "namespace": "phase3-e255cdc3-456",
+  "event_ids": 12,
+  "status_counts": [
+    [
+      "aspects",
+      "ok",
+      12
+    ],
+    [
+      "embedding",
+      "ok",
+      12
+    ],
+    [
+      "emotions",
+      "ok",
+      12
+    ],
+    [
+      "entities",
+      "ok",
+      12
+    ],
+    [
+      "keywords",
+      "ok",
+      12
+    ],
+    [
+      "language",
+      "ok",
+      12
+    ],
+    [
+      "sentiment",
+      "ok",
+      23
+    ],
+    [
+      "sentiment",
+      "review",
+      13
+    ]
+  ],
+  "pgvector_version": "0.6.0",
+  "vectors": 12,
+  "registered_model_identities": 9,
+  "enriched_kafka_records": 108,
+  "pending_batches": 0,
+  "filtered_search_counts": {
+    "pricing": 4,
+    "charging": 4,
+    "security": 4
+  }
+}

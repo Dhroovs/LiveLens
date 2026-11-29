@@ -1,0 +1,36 @@
+services:
+  postgres:
+    build:
+      context: .
+      dockerfile: infrastructure/ai/Postgres.Dockerfile
+    image: livelens-postgres:16.15-vector0.6.0
+  ai-worker:
+    build:
+      context: .
+      dockerfile: infrastructure/ai/Dockerfile
+      args:
+        WITH_TRANSFORMERS: ${LIVELENS_AI_WITH_TRANSFORMERS:-0}
+    profiles: [ai]
+    command: ["sh", "-ec", "python -m livelens.cli ai migrate --vector && python -m livelens.cli ai stream init && exec python -m livelens.cli ai stream start"]
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB:-livelens}
+      POSTGRES_USER: ${POSTGRES_USER:-livelens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      LIVELENS_STREAM_BOOTSTRAP: kafka:29092
+      LIVELENS_STREAM_PREFIX: ${LIVELENS_STREAM_PREFIX:-livelens}
+      LIVELENS_AI_PROFILE: ${LIVELENS_AI_PROFILE:-lightweight}
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    volumes:
+      - ./data/ai:/app/data/ai
+    depends_on:
+      kafka-init: {condition: service_completed_successfully}
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-m", "livelens.cli", "ai", "doctor"]
+      interval: 45s
+      retries: 3
+    mem_limit: ${LIVELENS_AI_MEMORY:-3g}
+    cpus: ${LIVELENS_AI_CPUS:-2}
+    stop_grace_period: 45s

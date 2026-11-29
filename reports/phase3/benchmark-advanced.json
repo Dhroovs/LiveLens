@@ -1,0 +1,17 @@
+[
+  {
+    "events": 100,
+    "profile": "advanced",
+    "seconds": 27.530379032999917,
+    "events_per_second": 3.6323510068689107,
+    "model_setup_seconds": 6.57394188100011,
+    "first_event_ms": 12111.49193999995,
+    "persistence_seconds": 2.0462915919997613,
+    "stored_predictions": 900,
+    "failed_tasks": 0,
+    "rss_bytes_at_end": 1794027520,
+    "p50_ms": 132.9731890000403,
+    "p95_ms": 175.35295399989081,
+    "p99_ms": 205.51842700001544
+  }
+]

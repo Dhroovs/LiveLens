@@ -1,0 +1,6 @@
+root: data/ai
+min_confidence: 0.60
+batch_size: 32
+max_chars: 4000
+threads: 2
+profile: lightweight

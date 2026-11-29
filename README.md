@@ -32,7 +32,31 @@ Each destination keeps its own SQLite ledger. Quarantine, raw and Bronze artifac
 | 4 | Orchestration, data quality, observability and generative AI |
 | 5 | Dashboard, cloud deployment, testing and professional documentation |
 
-Python, Pydantic, requests, Feedparser, PRAW, SQLite, PyArrow and boto3 power Phase 1. Docker Compose describes the optional MinIO infrastructure, and Pytest and Ruff cover offline quality checks. Phase 2 adds the streaming stack below. Phases 3–5 remain planned.
+Python, Pydantic, requests, Feedparser, PRAW, SQLite, PyArrow and boto3 power Phase 1. Docker Compose describes the optional MinIO infrastructure, and Pytest and Ruff cover offline quality checks. Phase 2 adds the streaming stack below. Phase 3 adds the intelligence layer below. Phases 4–5 remain planned.
+
+## Phase 3 intelligence
+
+```mermaid
+flowchart LR
+    V[Validated Kafka or Silver archive] --> I[Independent AI inference]
+    T[Labelled TweetEval and pinned model artifacts] --> I
+    I --> P[Versioned predictions and enriched Parquet]
+    I --> S[PostgreSQL and pgvector]
+    I --> R[Review and monitoring]
+    T --> M[MLflow experiments]
+```
+
+Phase 3 adds independent Kafka enrichment, English sentiment and emotion models, domain aspects, entity extraction, MiniLM embeddings, exact vector search, statistical analytics and a loopback FastAPI lab. It preserves the Phase 2 event schema.
+
+On the same 600 held-out English TweetEval examples, RoBERTa achieved **0.707 macro F1**, logistic regression **0.561**, VADER **0.517**, and Naive Bayes **0.435**. The small BERT-tiny fine-tune achieved **0.265** and remains a research experiment. Read the model cards before interpreting these results outside the benchmark.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-phase3.txt
+.\.venv\Scripts\python.exe -m livelens.cli ai doctor
+.\.venv\Scripts\python.exe scripts/phase3_demo.py --profile lightweight
+```
+
+Use the [Phase 3 guide](docs/phases/phase-3.md) for model downloads, WSL streaming, MLflow and API startup. See the [completion report](reports/phase3/COMPLETION_REPORT.md), [benchmark report](reports/phase3/BENCHMARK.md), [model cards](ml/model_cards/README.md) and [Phase 4 handoff](docs/phases/phase-4-handoff.md).
 
 ## Phase 2 streaming stack
 
