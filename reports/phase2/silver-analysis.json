@@ -1,0 +1,31 @@
+{
+  "dataset": "synthetic",
+  "records": 76,
+  "duplicate_ids": 0,
+  "artifact_bytes": 78083,
+  "sources": {
+    "simulator": 76
+  },
+  "topics": {
+    "Technology": 10,
+    "Artificial Intelligence": 17,
+    "Electric Vehicles": 11,
+    "Cloud Computing": 12,
+    "Cybersecurity": 12,
+    "Finance": 8,
+    "Machine Learning": 6
+  },
+  "event_time_basis": {
+    "publication": 76
+  },
+  "latency_ms": {
+    "count": 76.0,
+    "mean": 20712.37184210526,
+    "std": 3857.1623274009335,
+    "min": 1290.546,
+    "50%": 21236.779,
+    "95%": 21242.779,
+    "99%": 26221.65975,
+    "max": 29798.781000000003
+  }
+}

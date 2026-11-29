@@ -12,4 +12,6 @@ Implement the authorized phase only. Keep the Python modules typed at their main
 
 Use approved public APIs, minimize source payloads, keep credentials in environment variables and leave generated live data outside Git. Bind development infrastructure to localhost. Obtain authorization for paid or cloud usage and remote pushes. Document semantics, trade-offs, failure modes and how to run each feature.
 
+Phase 2 keeps the Phase 1 Bronze archive and adds a Kafka acknowledgement boundary. Read docs/phases/phase-2.md and docs/phases/phase-3-handoff.md before modifying streaming. Keep Kafka namespace, Spark checkpoint identity and PostgreSQL receipts aligned. Use the Phase 2 dependency lock for all-streaming tests. Keep optional infrastructure tests isolated and preserve state and volumes across shutdown.
+
 Follow docs/design-system.md in Phase 5. Inspect the actual GSAP and Apple design skill references before designing the frontend, and account for accessibility, performance and reduced motion.

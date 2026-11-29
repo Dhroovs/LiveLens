@@ -1,0 +1,12 @@
+bootstrap: "127.0.0.1:9092"
+prefix: livelens
+partitions: 3
+retention_ms: 259200000
+timeout_ms: 12000
+batch_messages: 250
+max_offsets: 2000
+trigger: 5 seconds
+watermark: 10 minutes
+shuffle_partitions: 3
+master: "local[2]"
+root: data/streaming

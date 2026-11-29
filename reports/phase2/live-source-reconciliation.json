@@ -1,0 +1,22 @@
+{
+  "run_id": "live-b692ceb9-23d",
+  "receipts": 42,
+  "outcomes": {
+    "accepted": 42
+  },
+  "warehouse_events": 42,
+  "silver_events": 42,
+  "silver_bytes_for_touched_batches": 268016,
+  "unexpected_silver_ids": [],
+  "missing_ids": [],
+  "duplicate_silver_ids": [],
+  "pending_batches": 0,
+  "expected_arrivals": 42,
+  "unaccounted_arrivals": 0,
+  "unexpected_receipts": 0,
+  "ok": true,
+  "source_counts": {
+    "hackernews": 2,
+    "rss": 40
+  }
+}

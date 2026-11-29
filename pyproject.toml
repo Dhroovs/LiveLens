@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "livelens"
-version = "0.1.0"
+version = "0.2.0"
 requires-python = ">=3.11"
 dependencies = ["pydantic>=2,<3", "PyYAML>=6,<7", "pyarrow>=19", "boto3>=1,<2", "praw>=8,<9", "feedparser>=6,<7", "requests>=2,<3", "python-dotenv>=1,<2"]
 
@@ -16,7 +16,13 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["minio: requires running MinIO", "live: requires internet"]
+markers = [
+    "minio: requires running MinIO",
+    "live: requires internet",
+    "spark: requires Java and PySpark",
+    "kafka: requires an isolated Kafka broker",
+    "postgres: requires an isolated PostgreSQL database",
+]
 
 [tool.ruff]
 line-length = 100

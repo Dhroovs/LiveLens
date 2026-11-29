@@ -1,0 +1,16 @@
+{
+  "recorded_ids": 42,
+  "pending_batches": 0,
+  "sources": [
+    {
+      "source": "hackernews",
+      "status": "ok",
+      "last_success": "2026-11-29T08:20:11.405120+00:00"
+    },
+    {
+      "source": "rss",
+      "status": "ok",
+      "last_success": "2026-11-29T08:20:11.647375+00:00"
+    }
+  ]
+}

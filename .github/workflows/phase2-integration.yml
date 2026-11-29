@@ -1,0 +1,31 @@
+name: Phase 2 opt-in integration
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  streaming:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LIVELENS_TEST_PHASE2_STACK: "1"
+      LIVELENS_TEST_SPARK: "1"
+      SPARK_LOCAL_IP: 127.0.0.1
+      TZ: UTC
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: python -m pip install -r requirements-phase2.txt
+      - run: python -m pip install --no-deps -e .
+      - name: Generate an isolated database password
+        run: echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+      - run: docker compose --profile core up -d --wait kafka postgres
+      - run: python -m pytest -q
+      - run: python scripts/phase2_demo.py --running-services
+      - if: always()
+        run: docker compose --profile core stop kafka postgres

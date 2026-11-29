@@ -39,9 +39,10 @@ def print_json(data):
 
 
 def parser():
-    root = argparse.ArgumentParser(description="LiveLens Phase 1 data ingestion")
+    root = argparse.ArgumentParser(description="LiveLens ingestion and streaming")
     commands = root.add_subparsers(dest="command", required=True)
-    commands.add_parser("doctor", help="Check runtime, configuration and storage")
+    doctor = commands.add_parser("doctor", help="Check runtime, configuration and storage")
+    doctor.add_argument("--phase2", action="store_true", help="Probe Kafka, Java and PostgreSQL")
     commands.add_parser("sources", help="List source readiness and poll intervals")
     ingest = commands.add_parser("ingest", help="Poll public sources")
     ingest.add_argument("--source", choices=["all", "rss", "reddit", "hackernews"], default="all")
@@ -70,6 +71,13 @@ def parser():
     bench.add_argument("--memory", action="store_true", help="Trace Python allocations")
     export = commands.add_parser("schema", help="Export the Phase 1 event JSON Schema")
     export.add_argument("path", type=Path)
+    for ingestion in (ingest, sim):
+        ingestion.add_argument("--sink", choices=["archive", "kafka"], default="archive")
+        ingestion.add_argument("--run-id", help="Optional correlation label for Kafka publication")
+    # Parser registration imports only the standard library.
+    from livelens.streaming.commands import register
+
+    register(commands, replay, bench)
     return root
 
 
@@ -184,6 +192,10 @@ def main(argv=None):
 
 
 def execute(args, cli):
+    from livelens.streaming.commands import run_command, selected
+
+    if selected(args):
+        return run_command(args, print_json)
     if args.command == "schema":
         args.path.parent.mkdir(parents=True, exist_ok=True)
         args.path.write_text(json.dumps(Event.model_json_schema(), indent=2), encoding="utf-8")
@@ -209,7 +221,20 @@ def execute(args, cli):
         print_json(run(settings, sources, topics, args.sizes, args.output, args.memory))
         return 0
 
-    engine = Engine(settings, sources, topics)
+    publisher_args = {}
+    if getattr(args, "sink", None) == "kafka":
+        from livelens.streaming.config import settings as stream_settings
+        from livelens.streaming.kafka import Publisher
+
+        stream = stream_settings()
+        if args.run_id and len(args.run_id) > 128:
+            cli.error("Run ID must be at most 128 characters")
+        publisher_args = {
+            "publisher": Publisher(stream),
+            "publisher_target": f"{stream.bootstrap}/{stream.prefix}",
+            "run_id": args.run_id or "",
+        }
+    engine = Engine(settings, sources, topics, **publisher_args)
     engine.sink.health()
     if args.command == "doctor":
         from importlib.metadata import version
@@ -272,6 +297,8 @@ def execute(args, cli):
         elif args.command == "replay":
             replay(engine, args)
         metrics = dict(engine.metrics)
+        if engine.publisher is not None:
+            metrics["run_id"] = engine.run_id
         metrics["events_per_second"] = metrics.get("fetched", 0) / (perf_counter() - started)
         delay_samples = metrics.get("publication_delay_samples", 0)
         if delay_samples:

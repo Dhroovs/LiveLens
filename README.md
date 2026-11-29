@@ -27,12 +27,47 @@ Each destination keeps its own SQLite ledger. Quarantine, raw and Bronze artifac
 | Phase | Scope |
 | --- | --- |
 | 1 | Data ingestion and engineering foundation |
-| 2 | Kafka and PySpark streaming |
+| 2 | Kafka, PySpark streaming, Silver Parquet and PostgreSQL |
 | 3 | AI, ML, NLP and MLOps |
 | 4 | Orchestration, data quality, observability and generative AI |
 | 5 | Dashboard, cloud deployment, testing and professional documentation |
 
-Python, Pydantic, requests, Feedparser, PRAW, SQLite, PyArrow and boto3 power Phase 1. Docker Compose describes the optional MinIO infrastructure, and Pytest and Ruff cover offline quality checks. Phases 2–5 are planned.
+Python, Pydantic, requests, Feedparser, PRAW, SQLite, PyArrow and boto3 power Phase 1. Docker Compose describes the optional MinIO infrastructure, and Pytest and Ruff cover offline quality checks. Phase 2 adds the streaming stack below. Phases 3–5 remain planned.
+
+## Phase 2 streaming stack
+
+The optional Kafka sink reuses Phase 1's archive and SQLite outbox. Kafka carries raw events to Spark, which writes Silver Parquet and PostgreSQL, sends invalid records to a DLQ, and maintains event-time windows with independent checkpoints.
+
+```mermaid
+flowchart LR
+    A[Phase 1 ingestion] --> B[SQLite outbox]
+    B --> C[Bronze archive]
+    B --> D[Kafka raw and replay]
+    D --> E[Spark core]
+    E --> F[Silver Parquet and PostgreSQL]
+    E --> G[DLQ and metrics]
+    E --> H[Validated Kafka]
+    H --> I[Event time windows]
+```
+
+| Topic suffix | Role |
+| --- | --- |
+| `events.raw.v1` | Kafka input from ingestion |
+| `events.validated.v1` | Standardized output for analytics and future AI |
+| `events.dlq.v1` | Invalid records and their Kafka coordinates |
+| `metrics.pipeline.v1` | Observed processing metrics |
+| `events.replay.v1` | Explicitly isolated historical and corrected input |
+
+Install `requirements-phase2.txt`, set `POSTGRES_PASSWORD` in `.env`, and run the demo from the repository root.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-phase2.txt
+.\.venv\Scripts\python.exe scripts/phase2_demo.py
+```
+
+Phase 2 was verified natively in WSL. The largest run completed 100,000 synthetic events in 149.28 seconds, with all IDs reconciled. The paced 100-events/s case measured 3.27 seconds P95 from the broker timestamp to processing start. The integration suite reported 35 passed and one skipped. Docker profiles and MinIO remain unverified.
+
+See [Phase 2 benchmark](reports/phase2/BENCHMARK.md), [Phase 2 operations](docs/phases/phase-2.md), [streaming architecture](docs/architecture/streaming-architecture.md), [PostgreSQL schema](docs/architecture/database-schema.md), [verification and benchmarks](reports/phase2/COMPLETION_REPORT.md) and [Phase 3 handoff](docs/phases/phase-3-handoff.md).
 
 ## Install and run on Windows
 

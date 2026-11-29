@@ -1,0 +1,140 @@
+{
+  "prefix": "bench-1c614d35-453",
+  "partitions": 3,
+  "trigger": "3 seconds",
+  "max_offsets": 2000,
+  "results": [
+    {
+      "run_id": "f86b4fe740a44e9c815b15ffc4378963",
+      "sent": 1000,
+      "configured_rate": 0.0,
+      "producer_seconds": 0.1991086540000424,
+      "end_to_end_seconds": 11.836552407,
+      "producer_events_per_second": 5022.38340679952,
+      "completed_events_per_second": 84.48405968351153,
+      "mean_processing_latency_ms": 7132.9775,
+      "mean_warehouse_ms": 279.52772550003147,
+      "mean_silver_ms": 37.9164954999851,
+      "p50_ms": 2275.703,
+      "p95_ms": 12042.228,
+      "p99_ms": 12042.228,
+      "reconciliation": {
+        "run_id": "f86b4fe740a44e9c815b15ffc4378963",
+        "receipts": 1000,
+        "outcomes": {
+          "accepted": 1000
+        },
+        "warehouse_events": 1000,
+        "silver_events": 1000,
+        "silver_bytes_for_touched_batches": 153928,
+        "unexpected_silver_ids": [],
+        "missing_ids": [],
+        "duplicate_silver_ids": [],
+        "pending_batches": 0,
+        "expected_arrivals": 1000,
+        "unaccounted_arrivals": 0,
+        "unexpected_receipts": 0,
+        "ok": true
+      }
+    },
+    {
+      "run_id": "40bd959cb2d54d28934a69b43c4bd1db",
+      "sent": 10000,
+      "configured_rate": 0.0,
+      "producer_seconds": 1.6600276369999847,
+      "end_to_end_seconds": 16.847970383000074,
+      "producer_events_per_second": 6023.996093265098,
+      "completed_events_per_second": 593.5433035952029,
+      "mean_processing_latency_ms": 6175.630659,
+      "mean_warehouse_ms": 705.0304498333352,
+      "mean_silver_ms": 42.24254116663436,
+      "p50_ms": 7302.088000000001,
+      "p95_ms": 12794.634,
+      "p99_ms": 12844.634,
+      "reconciliation": {
+        "run_id": "40bd959cb2d54d28934a69b43c4bd1db",
+        "receipts": 10000,
+        "outcomes": {
+          "accepted": 10000
+        },
+        "warehouse_events": 10000,
+        "silver_events": 10000,
+        "silver_bytes_for_touched_batches": 1428833,
+        "unexpected_silver_ids": [],
+        "missing_ids": [],
+        "duplicate_silver_ids": [],
+        "pending_batches": 0,
+        "expected_arrivals": 10000,
+        "unaccounted_arrivals": 0,
+        "unexpected_receipts": 0,
+        "ok": true
+      }
+    },
+    {
+      "run_id": "31cd009144a445418aab274e96d66091",
+      "sent": 50000,
+      "configured_rate": 0.0,
+      "producer_seconds": 8.461737613000082,
+      "end_to_end_seconds": 77.63136585299992,
+      "producer_events_per_second": 5908.951835516991,
+      "completed_events_per_second": 644.0695645453189,
+      "mean_processing_latency_ms": 35093.8127053,
+      "mean_warehouse_ms": 1111.353324538444,
+      "mean_silver_ms": 54.903378730763016,
+      "p50_ms": 35269.088,
+      "p95_ms": 63134.884,
+      "p99_ms": 66727.295,
+      "reconciliation": {
+        "run_id": "31cd009144a445418aab274e96d66091",
+        "receipts": 50000,
+        "outcomes": {
+          "accepted": 50000
+        },
+        "warehouse_events": 50000,
+        "silver_events": 50000,
+        "silver_bytes_for_touched_batches": 7144608,
+        "unexpected_silver_ids": [],
+        "missing_ids": [],
+        "duplicate_silver_ids": [],
+        "pending_batches": 0,
+        "expected_arrivals": 50000,
+        "unaccounted_arrivals": 0,
+        "unexpected_receipts": 0,
+        "ok": true
+      }
+    },
+    {
+      "run_id": "bb0264185e964789a7ea804e86aff727",
+      "sent": 100000,
+      "configured_rate": 0.0,
+      "producer_seconds": 18.363838363000013,
+      "end_to_end_seconds": 149.2778291740001,
+      "producer_events_per_second": 5445.484654312949,
+      "completed_events_per_second": 669.8918423005654,
+      "mean_processing_latency_ms": 67153.69041835,
+      "mean_warehouse_ms": 1155.680443823534,
+      "mean_silver_ms": 61.94130472549124,
+      "p50_ms": 68330.391,
+      "p95_ms": 126262.20000000001,
+      "p99_ms": 130997.452,
+      "reconciliation": {
+        "run_id": "bb0264185e964789a7ea804e86aff727",
+        "receipts": 100000,
+        "outcomes": {
+          "accepted": 100000
+        },
+        "warehouse_events": 100000,
+        "silver_events": 100000,
+        "silver_bytes_for_touched_batches": 14293487,
+        "unexpected_silver_ids": [],
+        "missing_ids": [],
+        "duplicate_silver_ids": [],
+        "pending_batches": 0,
+        "expected_arrivals": 100000,
+        "unaccounted_arrivals": 0,
+        "unexpected_receipts": 0,
+        "ok": true
+      }
+    }
+  ]
+}

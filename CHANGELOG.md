@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- Add Kafka outbox publication, topic administration, inspection and isolated replay.
+- Add Spark Structured Streaming, typed Silver storage, PostgreSQL and event-time windows.
+- Add warehouse SQL, reconciliation, measured benchmarks and the Phase 3 handoff.
+
 ## 0.1.0
 
 - Add Reddit, Hacker News, RSS and deterministic offline simulator connectors.

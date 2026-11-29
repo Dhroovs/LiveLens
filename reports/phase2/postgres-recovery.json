@@ -1,0 +1,18 @@
+{
+  "run_id": "pg-recovery-4019fc90-d97",
+  "receipts": 25,
+  "outcomes": {
+    "accepted": 25
+  },
+  "warehouse_events": 25,
+  "silver_events": 25,
+  "silver_bytes_for_touched_batches": 13380,
+  "unexpected_silver_ids": [],
+  "missing_ids": [],
+  "duplicate_silver_ids": [],
+  "pending_batches": 0,
+  "expected_arrivals": 25,
+  "unaccounted_arrivals": 0,
+  "unexpected_receipts": 0,
+  "ok": true
+}

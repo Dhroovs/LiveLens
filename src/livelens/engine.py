@@ -8,6 +8,8 @@ from concurrent.futures import ThreadPoolExecutor
 from itertools import islice
 from threading import Event
 from time import monotonic, perf_counter
+from typing import Protocol
+from uuid import uuid4
 
 from pydantic import ValidationError
 
@@ -21,9 +23,20 @@ from livelens.storage import LocalSink, ObjectSink, publish
 log = logging.getLogger("livelens")
 
 
+class BatchPublisher(Protocol):
+    def publish_batch(self, batch: str, payload: dict) -> int: ...
+
+
 class Engine:
     def __init__(
-        self, settings: Settings, sources: dict[str, SourceSettings], topics: dict[str, list[str]]
+        self,
+        settings: Settings,
+        sources: dict[str, SourceSettings],
+        topics: dict[str, list[str]],
+        *,
+        publisher: BatchPublisher | None = None,
+        publisher_target: str = "",
+        run_id: str = "",
     ):
         self.settings = settings
         self.sources = sources
@@ -48,16 +61,28 @@ class Engine:
             else settings.data_dir / "object-state" / digest(self.target)
         )
         self.state = State(state_root)
+        self.publisher = publisher
+        self.run_id = run_id or uuid4().hex
+        if publisher is not None:
+            self.target += ":kafka:" + digest(publisher_target)
 
     def recover(self):
         try:
-            size, writes, accepted = self.state.flush(
-                self.target, lambda batch, payload: publish(self.sink, batch, payload)
-            )
+            size, writes, accepted = self.state.flush(self.target, self.publish_batch)
         except Exception:
             self.metrics["storage_failures"] += 1
             raise
         self.metrics.update(bytes_written=size, storage_writes=writes, accepted=accepted)
+
+    def publish_batch(self, batch: str, payload: dict) -> tuple[int, int]:
+        size, writes = publish(self.sink, batch, payload)
+        if self.publisher is not None:
+            try:
+                self.metrics["kafka_delivered"] += self.publisher.publish_batch(batch, payload)
+            except Exception:
+                self.metrics["kafka_delivery_failures"] += 1
+                raise
+        return size, writes
 
     def process(
         self,
@@ -81,6 +106,8 @@ class Engine:
                 "quarantine": [],
                 "raw": [],
             }
+            if self.publisher is not None:
+                payload.update(run_id=self.run_id, produced_at=stamp.isoformat())
             for original in batch:
                 if profile:
                     record_started = perf_counter()

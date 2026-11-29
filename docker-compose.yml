@@ -1,10 +1,12 @@
 services:
   minio:
     image: minio/minio:RELEASE.2025-04-22T22-12-26Z
-    command: server /data --console-address ":9001"
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - 'test -n "$$MINIO_ROOT_USER" && test -n "$$MINIO_ROOT_PASSWORD" && exec minio server /data --console-address ":9001"'
     environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in .env}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in .env}
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-}
     ports:
       - "127.0.0.1:9000:9000"
       - "127.0.0.1:9001:9001"
@@ -15,5 +17,122 @@ services:
       interval: 5s
       timeout: 3s
       retries: 12
+
+  kafka:
+    image: apache/kafka:4.0.0
+    profiles: [core, streaming, full]
+    environment:
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:29093
+      KAFKA_LISTENERS: CONTROLLER://:29093,INTERNAL://:29092,HOST://:9092
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:29092,HOST://127.0.0.1:${LIVELENS_KAFKA_HOST_PORT:-9092}
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx768m"
+    ports:
+      - "127.0.0.1:${LIVELENS_KAFKA_HOST_PORT:-9092}:9092"
+    volumes:
+      - kafka:/tmp/kraft-combined-logs
+    mem_limit: ${LIVELENS_KAFKA_MEMORY:-1500m}
+    healthcheck:
+      test: ["CMD", "/opt/kafka/bin/kafka-topics.sh", "--bootstrap-server", "localhost:29092", "--list"]
+      interval: 10s
+      timeout: 8s
+      retries: 15
+    stop_grace_period: 30s
+
+  kafka-init:
+    image: apache/kafka:4.0.0
+    profiles: [core, streaming, full]
+    depends_on:
+      kafka: {condition: service_healthy}
+    entrypoint: ["/bin/sh", "/init-topics.sh"]
+    environment:
+      LIVELENS_STREAM_PREFIX: ${LIVELENS_STREAM_PREFIX:-livelens}
+      LIVELENS_STREAM_PARTITIONS: ${LIVELENS_STREAM_PARTITIONS:-3}
+      LIVELENS_STREAM_RETENTION_MS: ${LIVELENS_STREAM_RETENTION_MS:-259200000}
+    volumes:
+      - ./infrastructure/kafka/init-topics.sh:/init-topics.sh:ro
+
+  postgres:
+    image: postgres:16.15-bookworm
+    profiles: [core, streaming, full]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-livelens}
+      POSTGRES_DB: ${POSTGRES_DB:-livelens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      TZ: UTC
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    mem_limit: ${LIVELENS_POSTGRES_MEMORY:-768m}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+    stop_grace_period: 30s
+
+  spark:
+    build:
+      context: .
+      dockerfile: infrastructure/spark/Dockerfile
+    profiles: [streaming, full]
+    command: ["/bin/sh", "-ec", "python -m livelens.cli database migrate && exec python -m livelens.cli stream start"]
+    environment:
+      LIVELENS_CONTAINER: "1"
+      LIVELENS_STREAM_BOOTSTRAP: kafka:29092
+      LIVELENS_STREAM_PREFIX: ${LIVELENS_STREAM_PREFIX:-livelens}
+      LIVELENS_STREAM_ROOT: data/streaming
+      LIVELENS_STREAM_MAX_OFFSETS: ${LIVELENS_STREAM_MAX_OFFSETS:-2000}
+      LIVELENS_STREAM_TRIGGER: ${LIVELENS_STREAM_TRIGGER:-5 seconds}
+      LIVELENS_STREAM_WATERMARK: ${LIVELENS_STREAM_WATERMARK:-10 minutes}
+      LIVELENS_STREAM_SILVER_BUCKET: ${LIVELENS_STREAM_SILVER_BUCKET:-}
+      LIVELENS_S3_ENDPOINT: http://minio:9000
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-}
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-livelens}
+      POSTGRES_DB: ${POSTGRES_DB:-livelens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      SPARK_LOCAL_IP: 127.0.0.1
+      TZ: UTC
+    ports:
+      - "127.0.0.1:4040:4040"
+    volumes:
+      - ./data/streaming:/app/data/streaming
+    init: true
+    mem_limit: ${LIVELENS_SPARK_MEMORY:-3g}
+    cpus: ${LIVELENS_SPARK_CPUS:-2}
+    depends_on:
+      kafka-init: {condition: service_completed_successfully}
+      postgres: {condition: service_healthy}
+    stop_grace_period: 45s
+
+  kafka-ui:
+    image: ghcr.io/kafbat/kafka-ui:v1.3.0
+    profiles: [full]
+    environment:
+      KAFKA_CLUSTERS_0_NAME: livelens
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+      KAFKA_CLUSTERS_0_READONLY: "true"
+    ports:
+      - "127.0.0.1:8080:8080"
+    mem_limit: 768m
+    depends_on:
+      kafka: {condition: service_healthy}
+
 volumes:
   minio:
+  kafka:
+  postgres:

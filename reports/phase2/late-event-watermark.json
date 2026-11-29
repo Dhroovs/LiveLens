@@ -1,0 +1,241 @@
+{
+  "core_reconciliation": {
+    "run_id": "demo-fb71cce71ea6-late-69524231",
+    "receipts": 1,
+    "outcomes": {
+      "accepted": 1
+    },
+    "warehouse_events": 1,
+    "silver_events": 1,
+    "silver_bytes_for_touched_batches": 9819,
+    "unexpected_silver_ids": [],
+    "missing_ids": [],
+    "duplicate_silver_ids": [],
+    "pending_batches": 0,
+    "expected_arrivals": 1,
+    "unaccounted_arrivals": 0,
+    "unexpected_receipts": 0,
+    "ok": true
+  },
+  "window_progress": {
+    "watermark-drops-five": {
+      "id": "3a9a934e-66f2-424f-a35a-eedf01a0ae65",
+      "runId": "d8e50cff-ff40-4276-a9c0-7d5ffab223f1",
+      "name": "five",
+      "timestamp": "2026-11-29T08:24:20.001Z",
+      "batchId": 8,
+      "batchDuration": 7681,
+      "durationMs": {
+        "addBatch": 6205,
+        "commitOffsets": 223,
+        "getBatch": 0,
+        "latestOffset": 10,
+        "queryPlanning": 839,
+        "triggerExecution": 7680,
+        "walCommit": 387
+      },
+      "eventTime": {
+        "avg": "2026-11-29T07:23:49.144Z",
+        "max": "2026-11-29T07:23:49.144Z",
+        "min": "2026-11-29T07:23:49.144Z",
+        "watermark": "2026-11-29T08:03:34.018Z"
+      },
+      "stateOperators": [
+        {
+          "operatorName": "stateStoreSave",
+          "numRowsTotal": 3,
+          "numRowsUpdated": 0,
+          "numRowsRemoved": 0,
+          "allUpdatesTimeMs": 1,
+          "allRemovalsTimeMs": 1,
+          "commitTimeMs": 1387,
+          "memoryUsedBytes": 2872,
+          "numRowsDroppedByWatermark": 2,
+          "numShufflePartitions": 3,
+          "numStateStoreInstances": 3,
+          "customMetrics": {
+            "SnapshotLastUploaded.partition_0_default": -1,
+            "SnapshotLastUploaded.partition_1_default": -1,
+            "SnapshotLastUploaded.partition_2_default": -1,
+            "forceSnapshotCount": 0,
+            "loadedMapCacheHitCount": 3,
+            "loadedMapCacheMissCount": 3,
+            "numSnapshotsAutoRepaired": 0,
+            "stateOnCurrentVersionSizeBytes": 1640
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "KafkaV2[Subscribe[demo-fb71cce71ea6.events.validated.v1]]",
+          "startOffset": "{\"demo-fb71cce71ea6.events.validated.v1\": {\"0\": 19, \"1\": 30, \"2\": 25}}",
+          "endOffset": "{\"demo-fb71cce71ea6.events.validated.v1\": {\"0\": 19, \"1\": 31, \"2\": 25}}",
+          "latestOffset": "{\"demo-fb71cce71ea6.events.validated.v1\": {\"0\": 19, \"1\": 31, \"2\": 25}}",
+          "numInputRows": 1,
+          "inputRowsPerSecond": 0.2,
+          "processedRowsPerSecond": 0.1,
+          "metrics": {
+            "avgOffsetsBehindLatest": "0.0",
+            "maxOffsetsBehindLatest": "0",
+            "minOffsetsBehindLatest": "0"
+          }
+        }
+      ],
+      "sink": {
+        "description": "ForeachBatchSink",
+        "numOutputRows": -1,
+        "metrics": {}
+      },
+      "numInputRows": 1,
+      "inputRowsPerSecond": 0.2,
+      "processedRowsPerSecond": 0.1,
+      "observedMetrics": {}
+    },
+    "watermark-drops-minute": {
+      "id": "783b0eeb-6f6b-4c37-95aa-4d26ec6a73a8",
+      "runId": "08ed2958-b652-421f-84f5-0b506e6d97a5",
+      "name": "minute",
+      "timestamp": "2026-11-29T08:24:20.000Z",
+      "batchId": 8,
+      "batchDuration": 7331,
+      "durationMs": {
+        "addBatch": 5777,
+        "commitOffsets": 294,
+        "getBatch": 0,
+        "latestOffset": 11,
+        "queryPlanning": 839,
+        "triggerExecution": 7326,
+        "walCommit": 387
+      },
+      "eventTime": {
+        "avg": "2026-11-29T07:23:49.144Z",
+        "max": "2026-11-29T07:23:49.144Z",
+        "min": "2026-11-29T07:23:49.144Z",
+        "watermark": "2026-11-29T08:03:34.018Z"
+      },
+      "stateOperators": [
+        {
+          "operatorName": "stateStoreSave",
+          "numRowsTotal": 4,
+          "numRowsUpdated": 0,
+          "numRowsRemoved": 0,
+          "allUpdatesTimeMs": 3,
+          "allRemovalsTimeMs": 9,
+          "commitTimeMs": 1136,
+          "memoryUsedBytes": 3272,
+          "numRowsDroppedByWatermark": 2,
+          "numShufflePartitions": 3,
+          "numStateStoreInstances": 3,
+          "customMetrics": {
+            "SnapshotLastUploaded.partition_0_default": -1,
+            "SnapshotLastUploaded.partition_1_default": -1,
+            "SnapshotLastUploaded.partition_2_default": -1,
+            "forceSnapshotCount": 0,
+            "loadedMapCacheHitCount": 3,
+            "loadedMapCacheMissCount": 3,
+            "numSnapshotsAutoRepaired": 0,
+            "stateOnCurrentVersionSizeBytes": 1968
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "KafkaV2[Subscribe[demo-fb71cce71ea6.events.validated.v1]]",
+          "startOffset": "{\"demo-fb71cce71ea6.events.validated.v1\": {\"0\": 19, \"1\": 30, \"2\": 25}}",
+          "endOffset": "{\"demo-fb71cce71ea6.events.validated.v1\": {\"0\": 19, \"1\": 31, \"2\": 25}}",
+          "latestOffset": "{\"demo-fb71cce71ea6.events.validated.v1\": {\"0\": 19, \"1\": 31, \"2\": 25}}",
+          "numInputRows": 1,
+          "inputRowsPerSecond": 0.2,
+          "processedRowsPerSecond": 0.1,
+          "metrics": {
+            "avgOffsetsBehindLatest": "0.0",
+            "maxOffsetsBehindLatest": "0",
+            "minOffsetsBehindLatest": "0"
+          }
+        }
+      ],
+      "sink": {
+        "description": "ForeachBatchSink",
+        "numOutputRows": -1,
+        "metrics": {}
+      },
+      "numInputRows": 1,
+      "inputRowsPerSecond": 0.2,
+      "processedRowsPerSecond": 0.1,
+      "observedMetrics": {}
+    },
+    "watermark-drops-sliding": {
+      "id": "e3f0ddf0-e0ec-44e0-adeb-84177c829f39",
+      "runId": "81e1d619-4d3a-44ff-b453-157a81738cfa",
+      "name": "sliding",
+      "timestamp": "2026-11-29T08:24:20.000Z",
+      "batchId": 8,
+      "batchDuration": 8464,
+      "durationMs": {
+        "addBatch": 6885,
+        "commitOffsets": 321,
+        "getBatch": 0,
+        "latestOffset": 11,
+        "queryPlanning": 851,
+        "triggerExecution": 8463,
+        "walCommit": 387
+      },
+      "eventTime": {
+        "avg": "2026-11-29T07:23:49.144Z",
+        "max": "2026-11-29T07:23:49.144Z",
+        "min": "2026-11-29T07:23:49.144Z",
+        "watermark": "2026-11-29T08:03:34.018Z"
+      },
+      "stateOperators": [
+        {
+          "operatorName": "stateStoreSave",
+          "numRowsTotal": 18,
+          "numRowsUpdated": 0,
+          "numRowsRemoved": 0,
+          "allUpdatesTimeMs": 3,
+          "allRemovalsTimeMs": 1,
+          "commitTimeMs": 1144,
+          "memoryUsedBytes": 9800,
+          "numRowsDroppedByWatermark": 10,
+          "numShufflePartitions": 3,
+          "numStateStoreInstances": 3,
+          "customMetrics": {
+            "SnapshotLastUploaded.partition_0_default": -1,
+            "SnapshotLastUploaded.partition_1_default": -1,
+            "SnapshotLastUploaded.partition_2_default": -1,
+            "forceSnapshotCount": 0,
+            "loadedMapCacheHitCount": 3,
+            "loadedMapCacheMissCount": 3,
+            "numSnapshotsAutoRepaired": 0,
+            "stateOnCurrentVersionSizeBytes": 7680
+          }
+        }
+      ],
+      "sources": [
+        {
+          "description": "KafkaV2[Subscribe[demo-fb71cce71ea6.events.validated.v1]]",
+          "startOffset": "{\"demo-fb71cce71ea6.events.validated.v1\": {\"0\": 19, \"1\": 30, \"2\": 25}}",
+          "endOffset": "{\"demo-fb71cce71ea6.events.validated.v1\": {\"0\": 19, \"1\": 31, \"2\": 25}}",
+          "latestOffset": "{\"demo-fb71cce71ea6.events.validated.v1\": {\"0\": 19, \"1\": 31, \"2\": 25}}",
+          "numInputRows": 1,
+          "inputRowsPerSecond": 0.2,
+          "processedRowsPerSecond": 0.1,
+          "metrics": {
+            "avgOffsetsBehindLatest": "0.0",
+            "maxOffsetsBehindLatest": "0",
+            "minOffsetsBehindLatest": "0"
+          }
+        }
+      ],
+      "sink": {
+        "description": "ForeachBatchSink",
+        "numOutputRows": -1,
+        "metrics": {}
+      },
+      "numInputRows": 1,
+      "inputRowsPerSecond": 0.2,
+      "processedRowsPerSecond": 0.1,
+      "observedMetrics": {}
+    }
+  }
+}

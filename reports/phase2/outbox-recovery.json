@@ -1,0 +1,8 @@
+{
+  "scenario": "producer started while its dedicated broker was unavailable",
+  "pending_before_broker_start": 1,
+  "pending_after_retry": 0,
+  "acknowledged_on_retry": 25,
+  "duplicate_retry_inputs": 25,
+  "elapsed_seconds_including_broker_start": 53
+}

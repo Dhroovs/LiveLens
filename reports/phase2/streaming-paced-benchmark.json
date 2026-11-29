@@ -1,0 +1,41 @@
+{
+  "prefix": "bench-1c614d35-453",
+  "partitions": 3,
+  "trigger": "3 seconds",
+  "max_offsets": 2000,
+  "results": [
+    {
+      "run_id": "386ddb15e250437cb61480c1fb90cdbf",
+      "sent": 1000,
+      "configured_rate": 100.0,
+      "producer_seconds": 10.011148119000154,
+      "end_to_end_seconds": 14.136012285000106,
+      "producer_events_per_second": 99.88864295216054,
+      "completed_events_per_second": 70.74130807463376,
+      "mean_processing_latency_ms": 2129.2637,
+      "mean_warehouse_ms": 193.44955775000017,
+      "mean_silver_ms": 29.71895249999079,
+      "p50_ms": 2093.014,
+      "p95_ms": 3270.887,
+      "p99_ms": 3273.887,
+      "reconciliation": {
+        "run_id": "386ddb15e250437cb61480c1fb90cdbf",
+        "receipts": 1000,
+        "outcomes": {
+          "accepted": 1000
+        },
+        "warehouse_events": 1000,
+        "silver_events": 1000,
+        "silver_bytes_for_touched_batches": 176651,
+        "unexpected_silver_ids": [],
+        "missing_ids": [],
+        "duplicate_silver_ids": [],
+        "pending_batches": 0,
+        "expected_arrivals": 1000,
+        "unaccounted_arrivals": 0,
+        "unexpected_receipts": 0,
+        "ok": true
+      }
+    }
+  ]
+}
