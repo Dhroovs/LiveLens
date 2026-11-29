@@ -1,0 +1,159 @@
+{
+  "snapshot": "4aa82e5606e5f3b76fb0ca6cd714c6c28c51b64bd0763f098a521450686ba479",
+  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "retrieval": {
+    "lexical": {
+      "hit_rate_at_3": 1.0,
+      "mrr_at_3": 1.0,
+      "median_ms": 0.041764500110730296,
+      "calls": 20
+    },
+    "semantic": {
+      "hit_rate_at_3": 1.0,
+      "mrr_at_3": 1.0,
+      "median_ms": 0.08015599996724632,
+      "calls": 20
+    },
+    "hybrid": {
+      "hit_rate_at_3": 1.0,
+      "mrr_at_3": 1.0,
+      "median_ms": 0.34230749997732346,
+      "calls": 20
+    },
+    "hybrid_reranked": {
+      "hit_rate_at_3": 1.0,
+      "mrr_at_3": 1.0,
+      "median_ms": 45.20604999970601,
+      "calls": 20
+    }
+  },
+  "answers": [
+    {
+      "question": "Where did the chip factory open?",
+      "status": "generated",
+      "answer": "The latest release adds support for local backups.",
+      "model": "SmolLM2-360M-Instruct@a10cc1512eab",
+      "citation_count": 1,
+      "expected_answer_substring": "Arizona",
+      "answer_match": false,
+      "relevant_citation": false,
+      "elapsed_ms": 10054.101306999655
+    },
+    {
+      "question": "How many megawatts did solar panels supply?",
+      "status": "generated",
+      "answer": "Solar panels supplied 40 megawatts.",
+      "model": "SmolLM2-360M-Instruct@a10cc1512eab",
+      "citation_count": 1,
+      "expected_answer_substring": "40",
+      "answer_match": true,
+      "relevant_citation": true,
+      "elapsed_ms": 800.4548140006591
+    },
+    {
+      "question": "When did the new railway open?",
+      "status": "generated",
+      "answer": "The new railway opened on Monday.",
+      "model": "SmolLM2-360M-Instruct@a10cc1512eab",
+      "citation_count": 1,
+      "expected_answer_substring": "Monday",
+      "answer_match": true,
+      "relevant_citation": true,
+      "elapsed_ms": 1101.3784500000838
+    },
+    {
+      "question": "What does the latest software release add?",
+      "status": "generated",
+      "answer": "The new railway opened on Monday.",
+      "model": "SmolLM2-360M-Instruct@a10cc1512eab",
+      "citation_count": 1,
+      "expected_answer_substring": "backups",
+      "answer_match": false,
+      "relevant_citation": false,
+      "elapsed_ms": 981.3367879996804
+    }
+  ],
+  "quality": {
+    "snapshot": "4aa82e5606e5f3b76fb0ca6cd714c6c28c51b64bd0763f098a521450686ba479",
+    "events": 5,
+    "chunks": 5,
+    "future_events": 0,
+    "unclassified_events": 0,
+    "pass_rate": 1.0,
+    "healthy": true
+  },
+  "controlled_quality_failure": {
+    "snapshot": "4aa82e5606e5f3b76fb0ca6cd714c6c28c51b64bd0763f098a521450686ba479",
+    "events": 5,
+    "chunks": 5,
+    "future_events": 5,
+    "unclassified_events": 0,
+    "pass_rate": 0.0,
+    "healthy": false
+  },
+  "chart_series": {
+    "intent": "topics",
+    "sql": "SELECT topic AS label, SUM(events) AS value FROM gold_daily GROUP BY topic ORDER BY value DESC, label LIMIT ?",
+    "rows": [
+      {
+        "label": "energy",
+        "value": 2
+      },
+      {
+        "label": "semiconductor",
+        "value": 1
+      },
+      {
+        "label": "software",
+        "value": 1
+      },
+      {
+        "label": "transit",
+        "value": 1
+      }
+    ],
+    "snapshot": "4aa82e5606e5f3b76fb0ca6cd714c6c28c51b64bd0763f098a521450686ba479",
+    "backend": "snapshot"
+  },
+  "sql_injection_rejected": true,
+  "research_steps": [
+    "compare_topics",
+    "retrieve_evidence",
+    "compose_and_validate_citations"
+  ],
+  "graph_edges": 4,
+  "report": {
+    "id": "2b122afb63f711ac7070531f0423aad89a09d420884c2eeeeca08587fe68328a",
+    "schema": 1,
+    "snapshot": "4aa82e5606e5f3b76fb0ca6cd714c6c28c51b64bd0763f098a521450686ba479",
+    "start": "2026-01-01",
+    "end_exclusive": "2026-01-02",
+    "events": 5,
+    "series": [
+      {
+        "day": "2026-01-01",
+        "source": "simulator",
+        "topic": "energy",
+        "events": 2
+      },
+      {
+        "day": "2026-01-01",
+        "source": "simulator",
+        "topic": "semiconductor",
+        "events": 1
+      },
+      {
+        "day": "2026-01-01",
+        "source": "simulator",
+        "topic": "software",
+        "events": 1
+      },
+      {
+        "day": "2026-01-01",
+        "source": "simulator",
+        "topic": "transit",
+        "events": 1
+      }
+    ]
+  }
+}

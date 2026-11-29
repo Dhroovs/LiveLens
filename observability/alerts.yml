@@ -1,0 +1,17 @@
+groups:
+  - name: livelens
+    interval: 5s
+    rules:
+      - alert: LiveLensUnavailable
+        expr: up{job="livelens_phase4"} == 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: LiveLens intelligence scrape failed
+      - alert: LiveLensEvidenceUnavailable
+        expr: sum(increase(livelens_phase4_requests_total{status="503"}[5m])) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: LiveLens returned an unavailable response

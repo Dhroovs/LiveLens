@@ -1,0 +1,60 @@
+{
+  "chat_request": {
+    "query": "How many megawatts did solar panels supply?",
+    "limit": 3
+  },
+  "chat_response": {
+    "request_id": "8cbe65e83bec455f882ccae10135756b",
+    "conversation_id": "0fe225e649a44d499ba220588ced833f",
+    "answer": "Solar panels supplied 40 megawatts.",
+    "citations": [
+      {
+        "id": "7cef897a06b8c97592fb44fb",
+        "evidence": {
+          "event_id": "fed058b97a179dd67a06ce33513c479c1105b1af9c074c22945c9377aebd2ac7",
+          "source": "simulator",
+          "topic": "energy",
+          "observed_at": "2026-01-01T12:00:00Z",
+          "title": "Solar power",
+          "excerpt": "Solar panels supplied 40 megawatts.",
+          "url": null,
+          "chunk": 0
+        },
+        "score": 0.03278688524590164,
+        "rerank_score": null
+      }
+    ],
+    "status": "generated",
+    "snapshot": "4aa82e5606e5f3b76fb0ca6cd714c6c28c51b64bd0763f098a521450686ba479",
+    "freshness": "2026-01-01T12:00:00Z",
+    "model": "SmolLM2-360M-Instruct@a10cc1512eab",
+    "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "source_coverage": [
+      "simulator"
+    ],
+    "prompt_version": "grounded-1"
+  },
+  "chart_response": {
+    "kind": "bar",
+    "x": "label",
+    "y": "value",
+    "values": [
+      {
+        "label": "energy",
+        "value": 2
+      },
+      {
+        "label": "semiconductor",
+        "value": 1
+      },
+      {
+        "label": "software",
+        "value": 1
+      },
+      {
+        "label": "transit",
+        "value": 1
+      }
+    ]
+  }
+}

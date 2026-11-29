@@ -1,0 +1,151 @@
+{
+  "snapshot": "4aa82e5606e5f3b76fb0ca6cd714c6c28c51b64bd0763f098a521450686ba479",
+  "retrieval": {
+    "lexical": {
+      "hit_rate_at_3": 1.0,
+      "mrr_at_3": 1.0,
+      "median_ms": 0.015616499695170205,
+      "calls": 20
+    },
+    "semantic": {
+      "hit_rate_at_3": 1.0,
+      "mrr_at_3": 1.0,
+      "median_ms": 0.368110000181332,
+      "calls": 20
+    },
+    "hybrid": {
+      "hit_rate_at_3": 1.0,
+      "mrr_at_3": 1.0,
+      "median_ms": 0.33318450005026534,
+      "calls": 20
+    }
+  },
+  "answers": [
+    {
+      "question": "Where did the chip factory open?",
+      "status": "invalid_generation",
+      "answer": "The generated evidence references could not be validated.",
+      "model": "SmolLM2-360M-Instruct@a10cc1512eab",
+      "citation_count": 0,
+      "expected_answer_substring": "Arizona",
+      "answer_match": false,
+      "relevant_citation": false,
+      "elapsed_ms": 17548.77653299991
+    },
+    {
+      "question": "How many megawatts did solar panels supply?",
+      "status": "invalid_generation",
+      "answer": "The generated evidence references could not be validated.",
+      "model": "SmolLM2-360M-Instruct@a10cc1512eab",
+      "citation_count": 0,
+      "expected_answer_substring": "40",
+      "answer_match": false,
+      "relevant_citation": false,
+      "elapsed_ms": 5230.1468740006385
+    },
+    {
+      "question": "When did the new railway open?",
+      "status": "invalid_generation",
+      "answer": "The generated evidence references could not be validated.",
+      "model": "SmolLM2-360M-Instruct@a10cc1512eab",
+      "citation_count": 0,
+      "expected_answer_substring": "Monday",
+      "answer_match": false,
+      "relevant_citation": false,
+      "elapsed_ms": 4875.524805000168
+    },
+    {
+      "question": "What does the latest software release add?",
+      "status": "invalid_generation",
+      "answer": "The generated evidence references could not be validated.",
+      "model": "SmolLM2-360M-Instruct@a10cc1512eab",
+      "citation_count": 0,
+      "expected_answer_substring": "backups",
+      "answer_match": false,
+      "relevant_citation": false,
+      "elapsed_ms": 4588.30568600024
+    }
+  ],
+  "quality": {
+    "snapshot": "4aa82e5606e5f3b76fb0ca6cd714c6c28c51b64bd0763f098a521450686ba479",
+    "events": 5,
+    "chunks": 5,
+    "future_events": 0,
+    "unclassified_events": 0,
+    "pass_rate": 1.0,
+    "healthy": true
+  },
+  "controlled_quality_failure": {
+    "snapshot": "4aa82e5606e5f3b76fb0ca6cd714c6c28c51b64bd0763f098a521450686ba479",
+    "events": 5,
+    "chunks": 5,
+    "future_events": 5,
+    "unclassified_events": 0,
+    "pass_rate": 0.0,
+    "healthy": false
+  },
+  "chart_series": {
+    "intent": "topics",
+    "sql": "SELECT topic AS label, SUM(events) AS value FROM gold_daily GROUP BY topic ORDER BY value DESC, label LIMIT ?",
+    "rows": [
+      {
+        "label": "energy",
+        "value": 2
+      },
+      {
+        "label": "semiconductor",
+        "value": 1
+      },
+      {
+        "label": "software",
+        "value": 1
+      },
+      {
+        "label": "transit",
+        "value": 1
+      }
+    ],
+    "snapshot": "4aa82e5606e5f3b76fb0ca6cd714c6c28c51b64bd0763f098a521450686ba479"
+  },
+  "sql_injection_rejected": true,
+  "research_steps": [
+    "compare_topics",
+    "retrieve_evidence",
+    "compose_and_validate_citations"
+  ],
+  "graph_edges": 4,
+  "report": {
+    "id": "2b122afb63f711ac7070531f0423aad89a09d420884c2eeeeca08587fe68328a",
+    "schema": 1,
+    "snapshot": "4aa82e5606e5f3b76fb0ca6cd714c6c28c51b64bd0763f098a521450686ba479",
+    "start": "2026-01-01",
+    "end_exclusive": "2026-01-02",
+    "events": 5,
+    "series": [
+      {
+        "day": "2026-01-01",
+        "source": "simulator",
+        "topic": "energy",
+        "events": 2
+      },
+      {
+        "day": "2026-01-01",
+        "source": "simulator",
+        "topic": "semiconductor",
+        "events": 1
+      },
+      {
+        "day": "2026-01-01",
+        "source": "simulator",
+        "topic": "software",
+        "events": 1
+      },
+      {
+        "day": "2026-01-01",
+        "source": "simulator",
+        "topic": "transit",
+        "events": 1
+      }
+    ]
+  }
+}

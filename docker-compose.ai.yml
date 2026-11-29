@@ -10,7 +10,7 @@ services:
       dockerfile: infrastructure/ai/Dockerfile
       args:
         WITH_TRANSFORMERS: ${LIVELENS_AI_WITH_TRANSFORMERS:-0}
-    profiles: [ai]
+    profiles: [ai, full]
     command: ["sh", "-ec", "python -m livelens.cli ai migrate --vector && python -m livelens.cli ai stream init && exec python -m livelens.cli ai stream start"]
     environment:
       POSTGRES_HOST: postgres

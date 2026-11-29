@@ -32,7 +32,11 @@ Each destination keeps its own SQLite ledger. Quarantine, raw and Bronze artifac
 | 4 | Orchestration, data quality, observability and generative AI |
 | 5 | Dashboard, cloud deployment, testing and professional documentation |
 
-Python, Pydantic, requests, Feedparser, PRAW, SQLite, PyArrow and boto3 power Phase 1. Docker Compose describes the optional MinIO infrastructure, and Pytest and Ruff cover offline quality checks. Phase 2 adds the streaming stack below. Phase 3 adds the intelligence layer below. Phases 4–5 remain planned.
+Python, Pydantic, requests, Feedparser, PRAW, SQLite, PyArrow and boto3 power Phase 1. Docker Compose describes the optional MinIO infrastructure, and Pytest and Ruff cover offline quality checks. Phase 2 adds the streaming stack below. Phase 3 adds the intelligence layer below. Phase 4 adds evidence-backed intelligence and operational workflows. Phase 5 remains planned.
+
+## Phase 4 intelligence and operations
+
+Phase 4 adds versioned evidence snapshots, hybrid retrieval, a loopback Copilot, Gold analytics, quality validation and local orchestration and observability. Run the synthetic demo from the [Phase 4 guide](docs/phases/phase-4.md), review the [verification report](reports/phase4/COMPLETION_REPORT.md) and use the [Phase 5 backend handoff](docs/phases/phase-5-handoff.md) for API integration.
 
 ## Phase 3 intelligence
 

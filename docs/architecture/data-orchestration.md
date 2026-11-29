@@ -1,0 +1,9 @@
+# Data orchestration
+
+Bronze holds archive artifacts from Phase 1. Silver holds Spark-normalized facts and receipts. Phase 3 stores prediction revisions and vectors separately. The warehouse project builds Gold views for UTC source counts, topic membership counts and model/task/status metrics. Views reflect the upstream transaction state at query time. Local report artifacts instead bind an interval to a snapshot digest.
+
+`livelens_evidence` refreshes the archive snapshot, gates it on data quality, and writes an interval report. `livelens_gold` executes dbt build against the Phase 2 and Phase 3 tables. Tasks have four-minute execution bounds, subprocess deadlines and one retry. The evidence tasks pass the snapshot ID between stages, so an independent refresh cannot change the report input. Stable snapshot and report IDs let a second run safely reuse the same logical artifacts. Each report is bounded to 31 UTC days, with an inclusive start and exclusive end.
+
+The local Airflow test command uses SQLite metadata. To view the Airflow API/UI loopback service, configure the same environment as [the verification script](../../scripts/phase4_verify_services.sh), migrate the metadata database and launch the installed Airflow binary with `api-server --host 127.0.0.1 --port 8080`. A continuously scheduled environment also needs the scheduler and DAG processor as separate processes. [Airflow installation and constraints](https://airflow.apache.org/docs/apache-airflow/3.1.3/installation/installing-from-pypi.html)
+
+Quality checks cover Event v1.0 compatibility, observed-time sanity, unique chunk keys and minimum evidence coverage. Great Expectations consumes length and identity metadata only. dbt checks key uniqueness, null counts and source totals. A failed in-process archive quality gate leaves the previous snapshot pointer available. Use task logs and the [runbook](../operations/runbooks.md) to isolate unsuccessful intervals.

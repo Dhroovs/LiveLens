@@ -1,4 +1,4 @@
-name: Phase 1 offline quality checks
+name: LiveLens offline quality checks
 on: [push, pull_request]
 permissions:
   contents: read
@@ -14,9 +14,13 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-          cache-dependency-path: requirements-phase3.txt
-      - run: python -m pip install -r requirements-phase3.txt
+          cache-dependency-path: requirements-phase4.txt
+      - run: python -m pip install -r requirements-phase4.txt
       - run: python -m pip install --no-deps -e .
       - run: python -m ruff check .
       - run: python -m ruff format --check .
       - run: python -m pytest -q -m "not live"
+
+      - name: Validate local Compose profiles
+        if: runner.os == 'Linux'
+        run: docker compose -f docker-compose.yml -f docker-compose.ai.yml -f docker-compose.phase4.yml --profile full config --quiet

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "livelens"
-version = "0.3.0"
+version = "0.4.0"
 requires-python = ">=3.11"
 dependencies = ["pydantic>=2,<3", "PyYAML>=6,<7", "pyarrow>=19", "boto3>=1,<2", "praw>=8,<9", "feedparser>=6,<7", "requests>=2,<3", "python-dotenv>=1,<2"]
 

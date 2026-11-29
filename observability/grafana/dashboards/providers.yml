@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: LiveLens
+    type: file
+    updateIntervalSeconds: 15
+    options:
+      path: $LIVELENS_DASHBOARDS

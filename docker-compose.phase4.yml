@@ -1,0 +1,103 @@
+services:
+  intelligence:
+    profiles: [genai, observability, full]
+    build:
+      context: .
+      dockerfile: infrastructure/phase4/Dockerfile
+      target: app
+      args:
+        WITH_TRANSFORMERS: ${LIVELENS_PHASE4_WITH_TRANSFORMERS:-0}
+    command: [uvicorn, livelens.intelligence.api:create_app, --factory, --host, "0.0.0.0", --port, "8094", --limit-concurrency, "16"]
+    environment:
+      LIVELENS_PHASE4_ROOT: /app/data/evidence
+      LIVELENS_LOCAL_MODEL: ${LIVELENS_COMPOSE_LOCAL_MODEL:-}
+      LIVELENS_PHASE4_DENSE: ${LIVELENS_PHASE4_DENSE:-0}
+      LIVELENS_PHASE4_RERANKER: ${LIVELENS_COMPOSE_RERANKER:-}
+      LIVELENS_GOLD_READ_DSN: ${LIVELENS_GOLD_READ_DSN:-}
+    ports: ["127.0.0.1:8094:8094"]
+    volumes:
+      - ./data/phase4-runtime/evidence:/app/data/evidence
+      - ./data/phase4-runtime/smollm:/app/models/smollm:ro
+      - ./data/phase4-runtime/reranker:/app/models/reranker:ro
+      - ./data/ai:/app/data/ai:ro
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8094/api/v1/system/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+    mem_limit: ${LIVELENS_GENAI_MEMORY:-3g}
+    cpus: 2
+
+  orchestration:
+    profiles: [orchestration, full]
+    build:
+      context: .
+      dockerfile: infrastructure/phase4/Dockerfile
+      target: workflows
+    command: [/opt/airflow/bin/airflow, standalone]
+    environment:
+      AIRFLOW_HOME: /airflow
+      AIRFLOW__CORE__DAGS_FOLDER: /app/orchestration/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      LIVELENS_REPOSITORY: /app
+      LIVELENS_JOB_PYTHON: /usr/local/bin/python
+      LIVELENS_PHASE4_ROOT: /app/data/evidence
+      LIVELENS_BRONZE: /app/data/evidence/bronze
+      LIVELENS_DBT: /opt/dbt/bin/dbt
+      DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+      DBT_TARGET_PATH: /airflow/dbt-target
+      DBT_LOG_PATH: /airflow/dbt-logs
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER:-livelens}
+      POSTGRES_DB: ${POSTGRES_DB:-livelens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    ports: ["127.0.0.1:8084:8080"]
+    volumes:
+      - phase4-airflow:/airflow
+      - ./data/phase4-runtime/evidence:/app/data/evidence
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/api/v2/monitor/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 8
+    mem_limit: ${LIVELENS_AIRFLOW_MEMORY:-2500m}
+    cpus: 2
+
+  prometheus:
+    profiles: [observability, full]
+    image: prom/prometheus:v3.8.1
+    depends_on: [intelligence]
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./observability/prometheus.compose.yml:/etc/prometheus/prometheus.yml:ro
+      - ./observability/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - phase4-prometheus:/prometheus
+    mem_limit: 512m
+
+  grafana:
+    profiles: [observability, full]
+    image: grafana/grafana:12.3.1
+    depends_on: [prometheus]
+    entrypoint: [sh, -ec, 'test -n "$$GF_SECURITY_ADMIN_PASSWORD" && exec /run.sh']
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GF_SECURITY_ADMIN_PASSWORD:-}
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      LIVELENS_DASHBOARDS: /etc/grafana/livelens-dashboards
+      LIVELENS_PROMETHEUS_URL: http://prometheus:9090
+    ports: ["127.0.0.1:3000:3000"]
+    volumes:
+      - ./observability/grafana:/etc/grafana/provisioning:ro
+      - ./observability/dashboards:/etc/grafana/livelens-dashboards:ro
+      - phase4-grafana:/var/lib/grafana
+    mem_limit: 768m
+
+volumes:
+  phase4-airflow:
+  phase4-prometheus:
+  phase4-grafana:

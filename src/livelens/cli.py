@@ -81,6 +81,9 @@ def parser():
     from livelens.ai.commands import register as register_ai
 
     register_ai(commands)
+    from livelens.intelligence.commands import register as register_intelligence
+
+    register_intelligence(commands)
     return root
 
 
@@ -195,6 +198,10 @@ def main(argv=None):
 
 
 def execute(args, cli):
+    if args.command == "intelligence":
+        from livelens.intelligence.commands import run as intelligence
+
+        return intelligence(args, print_json)
     if args.command == "ai":
         from livelens.ai.commands import run
 

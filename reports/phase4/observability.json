@@ -1,0 +1,12 @@
+{
+  "prometheus_request_count": 17,
+  "grafana_request_count": 17,
+  "dashboard_uid": "livelens-phase4",
+  "dashboard_panels": 3,
+  "alerts": [
+    {
+      "name": "LiveLensUnavailable",
+      "state": "firing"
+    }
+  ]
+}

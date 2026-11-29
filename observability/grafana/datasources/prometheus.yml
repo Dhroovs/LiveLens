@@ -1,0 +1,9 @@
+apiVersion: 1
+datasources:
+  - name: LiveLens Prometheus
+    type: prometheus
+    uid: livelens-prom
+    access: proxy
+    url: $LIVELENS_PROMETHEUS_URL
+    isDefault: true
+    editable: false

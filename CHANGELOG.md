@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Add versioned evidence snapshots, hybrid search, local CPU Copilot and bounded research.
+- Add Gold dbt views, read-only analytics, Airflow jobs and Great Expectations validation.
+- Add loopback Prometheus and Grafana, measured demonstrations and the Phase 5 handoff.
+
 ## 0.3.0
 
 - Add the independent Kafka enrichment worker, versioned prediction warehouse and enriched Silver Parquet.

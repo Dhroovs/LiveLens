@@ -1,0 +1,32 @@
+version: 2
+sources:
+  - name: silver
+    schema: public
+    tables:
+      - name: fact_events
+      - name: bridge_event_topics
+      - name: ai_predictions
+models:
+  - name: gold_daily_sources
+    description: UTC day and source aggregates, including synthetic events.
+    columns:
+      - name: grain_id
+        data_tests: [not_null, unique]
+      - name: event_count
+        data_tests: [not_null]
+  - name: gold_model_daily
+    description: Prediction counts and mean inference latency by UTC day, model, task and status.
+    columns:
+      - name: grain_id
+        data_tests: [not_null, unique]
+      - name: prediction_count
+        data_tests: [not_null]
+
+
+  - name: gold_daily_topics
+    description: Counts by UTC day, source and topic membership. Events may belong to multiple topics.
+    columns:
+      - name: grain_id
+        data_tests: [not_null, unique]
+      - name: event_count
+        data_tests: [not_null]

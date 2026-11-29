@@ -1,0 +1,9 @@
+name: livelens
+version: '1.0.0'
+config-version: 2
+profile: livelens
+model-paths: [models]
+test-paths: [tests]
+models:
+  livelens:
+    +materialized: view
