@@ -856,3 +856,167 @@ td:first-child {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Brand colors stay visible on broad surfaces in both themes. */
+:root {
+  --pink: #f472b6;
+  --sky: #60a5fa;
+  --teal: #2dd4bf;
+  --amber: #fbbf24;
+  --workspace-wash: linear-gradient(
+    125deg,
+    #fae4f1 0%,
+    #dbeafe 36%,
+    #d2f6ee 70%,
+    #fef0c9 100%
+  );
+  --card-strength: 32%;
+  --panel-strength: 17%;
+}
+[data-theme="dark"] {
+  --workspace-wash: linear-gradient(
+    135deg,
+    #321a3a 0%,
+    #152a55 36%,
+    #103e3d 73%,
+    #392d20 100%
+  );
+  --card-strength: 24%;
+  --panel-strength: 15%;
+}
+.landing {
+  background:
+    radial-gradient(ellipse at 8% 28%, #9d2368 0%, transparent 53%),
+    radial-gradient(ellipse at 90% 34%, #107e78 0%, transparent 50%),
+    radial-gradient(ellipse at 74% 98%, #91581f 0%, transparent 46%),
+    linear-gradient(132deg, #441738, #213b81 48%, #123b52);
+}
+.landing header {
+  border-bottom: 1px solid #ffffff42;
+}
+.hero {
+  background: radial-gradient(
+    ellipse at 50% 23%,
+    #151c42bc 0%,
+    transparent 65%
+  );
+}
+.hero h1 em {
+  color: #ffd285;
+  background: linear-gradient(
+    100deg,
+    #ff9ad3,
+    #9ecbff 35%,
+    #82f4db 66%,
+    #ffe093
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p {
+  color: #f4efff;
+}
+.hero-kicker {
+  color: #ffd1ec;
+}
+.landing .primary {
+  color: #30122b;
+  background: linear-gradient(105deg, #fba2d3, #ffdb87);
+  border-color: #ffc4e5;
+}
+.landing .primary:hover {
+  filter: brightness(1.09);
+}
+.hero-screen {
+  background: linear-gradient(
+    117deg,
+    #522447,
+    #243a77 46%,
+    #18625d 85%,
+    #745022
+  );
+  border-color: #ffffff56;
+}
+.screen-top {
+  background: #1219306b;
+}
+.hero-stages span:nth-child(1) {
+  color: #ffc4e5;
+}
+.hero-stages span:nth-child(2) {
+  color: #a9d3ff;
+}
+.hero-stages span:nth-child(3) {
+  color: #99f5d9;
+}
+.feature-tour a {
+  background: color-mix(in srgb, var(--accent) 26%, #111b34);
+}
+.feature-tour a:hover {
+  background: color-mix(in srgb, var(--accent) 38%, #111b34);
+}
+.workspace {
+  background: var(--workspace-wash);
+}
+.workspace aside {
+  background: linear-gradient(
+    155deg,
+    #472047,
+    #1e3064 43%,
+    #114649 77%,
+    #3c2c25
+  );
+}
+.topbar {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--pink) 17%, var(--surface)),
+    color-mix(in srgb, var(--sky) 20%, var(--surface)),
+    color-mix(in srgb, var(--teal) 19%, var(--surface)),
+    color-mix(in srgb, var(--amber) 20%, var(--surface))
+  );
+}
+.stat {
+  --accent: var(--pink);
+}
+.stat:nth-child(2) {
+  --accent: var(--sky);
+}
+.stat:nth-child(3) {
+  --accent: var(--teal);
+}
+.stat:nth-child(4) {
+  --accent: var(--amber);
+}
+.stat {
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--accent) var(--card-strength), var(--surface)),
+    var(--surface)
+  );
+  border-top: 4px solid var(--accent);
+}
+.stat-icon {
+  background: color-mix(in srgb, var(--accent) 45%, var(--surface));
+  color: var(--ink);
+}
+.panel {
+  --accent: var(--sky);
+}
+.columns > .panel:nth-child(2) {
+  --accent: var(--teal);
+}
+.minor > .panel:first-child {
+  --accent: var(--pink);
+}
+.minor > .panel:nth-child(2) {
+  --accent: var(--amber);
+}
+.panel {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent) var(--panel-strength), var(--surface)),
+    var(--surface) 75%
+  );
+  border-top: 3px solid var(--accent);
+}

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 440" role="img" aria-labelledby="title description">
 <title id="title">LiveLens</title><desc id="description">A pink eye with a blue iris. Four colors mark collection, streaming, intelligence and exploration.</desc>
-<defs><radialGradient id="glow"><stop stop-color="#294268"/><stop offset="1" stop-color="#10172a"/></radialGradient><linearGradient id="iris" x2="1" y2="1"><stop stop-color="#2dd4bf"/><stop offset="1" stop-color="#60a5fa"/></linearGradient></defs>
-<rect width="1040" height="440" rx="26" fill="#10172a"/>
-<circle cx="858" cy="197" r="152" fill="url(#glow)"/>
+<defs><radialGradient id="glow"><stop stop-color="#294268"/><stop offset="1" stop-color="#10172a"/></radialGradient><linearGradient id="iris" x2="1" y2="1"><stop stop-color="#2dd4bf"/><stop offset="1" stop-color="#60a5fa"/></linearGradient><linearGradient id="wash" x2="1" y2=".8"><stop stop-color="#602150"/><stop offset=".38" stop-color="#294c90"/><stop offset=".72" stop-color="#146b67"/><stop offset="1" stop-color="#805421"/></linearGradient></defs>
+<rect width="1040" height="440" rx="26" fill="url(#wash)"/>
+<path d="M0 330C225 180 658 520 1040 250v190H0Z" fill="#10203e" opacity=".42"/><circle cx="858" cy="197" r="152" fill="url(#glow)"/>
 <g fill="none" stroke="#60a5fa" opacity=".21"><circle cx="858" cy="197" r="142"/><circle cx="858" cy="197" r="119"/><circle cx="858" cy="197" r="95"/></g>
 <path d="M752 197c37-49 71-64 106-64s69 15 106 64c-37 49-71 64-106 64s-69-15-106-64Z" fill="#19233e" stroke="#f472b6" stroke-width="8" stroke-linejoin="round"/>
 <circle cx="858" cy="197" r="41" fill="url(#iris)"/><circle cx="858" cy="197" r="32" fill="none" stroke="#e9fbff" stroke-width="5" opacity=".8" stroke-dasharray="2 7"/><circle cx="858" cy="197" r="22" fill="#10172a"/><circle cx="867" cy="188" r="7" fill="#fff"/><circle cx="846" cy="209" r="3" fill="#fbbf24"/>
