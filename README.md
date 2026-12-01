@@ -6,6 +6,21 @@ See beyond the data.
 
 LiveLens addresses a practical data engineering problem. Public signals arrive across different services and formats, and delayed or invalid records can mislead downstream analytics. Phase 1 retrieves, validates and durably lands those signals so the later streaming and AI layers have a stable contract.
 
+## Open the workspace
+
+LiveLens combines a local data pipeline with an interactive dashboard. The browser opens a synthetic workspace with 97 events across five topics. Explore the event feed, view sentiment and topic trends, search the evidence index, or ask Lens AI and inspect its citations.
+
+![LiveLens intelligence overview](reports/phase5/overview.png)
+
+Build the frontend in `web/` with `npm ci` and `npm run build`, then run `python scripts/phase5_serve.py` from the root of the pinned Python environment. Open **http://127.0.0.1:8085/**. The [Phase 5 guide](docs/phases/phase-5.md) includes PowerShell and Bash commands, browser tests, and the public replay build.
+
+| Resource | What it covers |
+| --- | --- |
+| [Phase 5 completion report](reports/phase5/COMPLETION_REPORT.md) | Verified results, screenshots and remaining limits |
+| [Master study guide](docs/learning/LIVELENS_MASTER_STUDY_GUIDE.md) | Python, SQL, Kafka, PostgreSQL, NLP, RAG and FastAPI |
+| [Interview kit](docs/learning/PHASE_5_INTERVIEW_KIT.md) | Questions, explanation scripts and a seven-day practice plan |
+| [Portfolio presentation](docs/portfolio/LIVELENS_PRESENTATION.md) | Slide-ready outline and speaker notes |
+
 ## Phase 1 architecture
 
 ```mermaid
@@ -32,7 +47,7 @@ Each destination keeps its own SQLite ledger. Quarantine, raw and Bronze artifac
 | 4 | Orchestration, data quality, observability and generative AI |
 | 5 | Dashboard, cloud deployment, testing and professional documentation |
 
-Python, Pydantic, requests, Feedparser, PRAW, SQLite, PyArrow and boto3 power Phase 1. Docker Compose describes the optional MinIO infrastructure, and Pytest and Ruff cover offline quality checks. Phase 2 adds the streaming stack below. Phase 3 adds the intelligence layer below. Phase 4 adds evidence-backed intelligence and operational workflows. Phase 5 remains planned.
+Python, Pydantic, requests, Feedparser, PRAW, SQLite, PyArrow and boto3 power Phase 1. Docker Compose describes the optional MinIO infrastructure, and Pytest and Ruff cover offline quality checks. Phase 2 adds the streaming stack below. Phase 3 adds the intelligence layer below. Phase 4 adds evidence-backed intelligence and operational workflows. Phase 5 provides the web workspace and a static recruiter replay.
 
 ## Phase 4 intelligence and operations
 

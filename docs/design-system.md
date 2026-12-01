@@ -1,6 +1,6 @@
 # LiveLens design system
 
-Phase 5 will combine Apple-inspired typography, spacing, hierarchy and understated surfaces with GSAP motion and professional analytics. Review the actual [GSAP skills](https://github.com/greensock/gsap-skills) and [Apple design skill](https://github.com/emilkowalski/skills/tree/main/skills/apple-design) during Phase 5. Report any unavailable references.
+Phase 5 combines Apple-inspired typography, spacing, hierarchy and understated surfaces with GSAP motion and professional analytics. Review the actual [GSAP skills](https://github.com/greensock/gsap-skills) and [Apple design skill](https://github.com/emilkowalski/skills/tree/main/skills/apple-design) during Phase 5. Report any unavailable references.
 
 | Token | Value |
 | --- | --- |
@@ -15,4 +15,4 @@ Phase 5 will combine Apple-inspired typography, spacing, hierarchy and understat
 | Dark surface | `#111827` |
 | Dark text | `#F5F5F7` |
 
-Planned stack includes React, TypeScript, Vite, Tailwind CSS, shadcn/ui, GSAP, Recharts, React Flow and Lucide. Planned modules include a cinematic landing page, theme switch, analytics dashboard, animated pipeline explorer, AI Copilot, model laboratory and data quality center. Design for accessibility, keyboard use, reduced motion, responsive layouts and fast loading.
+The workspace uses React, TypeScript, Vite, CSS tokens, Lucide icons, and scoped GSAP for the landing reveal. Respect the system reduced-motion preference, preserve visible focus, and accompany the chart with a text alternative. The sidebar stays dark across themes. Public replay and local snapshot modes retain explicit status labels.

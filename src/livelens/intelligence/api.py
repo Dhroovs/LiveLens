@@ -11,6 +11,7 @@ from fastapi import FastAPI, HTTPException, Query, Request, Response
 from starlette.responses import StreamingResponse
 
 from livelens.intelligence.copilot import ChatRequest, ChatResponse, Copilot
+from livelens.intelligence.dashboard import Dashboard, summarize
 from livelens.intelligence.operations import (
     AnalyticsRequest,
     Chart,
@@ -73,6 +74,12 @@ def create_app(root: Path | None = None) -> FastAPI:
                     ]
                 )
         return Response("\n".join(lines) + "\n", media_type="text/plain; version=0.0.4")
+
+    @app.get("/api/v1/dashboard")
+    def dashboard(
+        topic: str | None = Query(None, max_length=255), limit: int = Query(20, ge=1, le=100)
+    ) -> Dashboard:
+        return summarize(index(), topic, limit)
 
     @app.get("/api/v1/system/health")
     def health() -> dict:

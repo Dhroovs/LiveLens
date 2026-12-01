@@ -1,0 +1,18 @@
+[
+    {
+        "model":  "roberta",
+        "macro_f1":  0.706632339267019
+    },
+    {
+        "model":  "logistic",
+        "macro_f1":  0.5609395701559065
+    },
+    {
+        "model":  "vader",
+        "macro_f1":  0.5168835231327251
+    },
+    {
+        "model":  "naive-bayes",
+        "macro_f1":  0.43498656719049783
+    }
+]

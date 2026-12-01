@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- Add a local React workspace with snapshot analytics, cited Copilot, reports, and quality views.
+- Add a static synthetic recruiter replay, browser tests, and interview preparation material.
+
 ## 0.4.0
 
 - Add versioned evidence snapshots, hybrid search, local CPU Copilot and bounded research.

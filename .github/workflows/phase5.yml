@@ -1,0 +1,40 @@
+name: LiveLens browser verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  workspace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: python -m pip install -r requirements-phase4.txt
+      - run: python -m pip install --no-deps -e .
+      - run: npm ci && npm run build && npx playwright install --with-deps chromium
+        working-directory: web
+      - run: |
+          python scripts/phase5_serve.py > phase5-server.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:8085/api/v1/system/health; then break; fi
+            sleep 1
+          done
+          cd web
+          npx playwright test workspace
+
+      - run: |
+          (cd web && VITE_STATIC_DEMO=1 npx vite build --outDir ../data/phase5-public --emptyOutDir)
+          python scripts/phase5_export.py
+          python -m http.server 8086 --bind 127.0.0.1 --directory data/phase5-public > phase5-replay.log 2>&1 &
+          for attempt in {1..20}; do
+            if curl -fsS -o /dev/null http://127.0.0.1:8086/demo.json; then break; fi
+            sleep 1
+          done
+          cd web
+          LIVELENS_TEST_URL=http://127.0.0.1:8086 LIVELENS_TEST_STATIC=1 npx playwright test public
