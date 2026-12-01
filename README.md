@@ -1,78 +1,58 @@
 <p align="center">
-  <img src="web/public/lens.svg" width="88" height="88" alt="LiveLens eye logo">
-</p>
-
-<h1 align="center">LiveLens</h1>
-
-<p align="center"><strong>Social signal intelligence, from ingestion to evidence-backed answers.</strong></p>
-
-<p align="center">
-  <a href="https://dhroovs.github.io/LiveLens/">Recruiter demo</a> ·
-  <a href="#product-gallery">Product gallery</a> ·
-  <a href="#run-locally">Run locally</a> ·
-  <a href="#how-it-works">Architecture</a> ·
-  <a href="#engineering-results">Measured results</a>
+  <a href="https://dhroovs.github.io/LiveLens/"><img src="docs/portfolio/assets/livelens-showcase.svg" alt="LiveLens · Explore the signal. Follow the evidence." width="1040"></a>
 </p>
 
 <p align="center">
-  <img alt="Python 3.13" src="https://img.shields.io/badge/Python-3.13-3776AB">
-  <img alt="React and TypeScript" src="https://img.shields.io/badge/React-TypeScript-2563EB">
-  <img alt="FastAPI" src="https://img.shields.io/badge/API-FastAPI-009688">
-  <img alt="Local and static demo editions" src="https://img.shields.io/badge/Editions-Local%20%2B%20Static-EA51AA">
+  <a href="https://dhroovs.github.io/LiveLens/#overview"><img alt="Explore live demo" src="https://img.shields.io/badge/Explore%20demo-F472B6?style=for-the-badge"></a>
+  <a href="#product-gallery"><img alt="Browse product gallery" src="https://img.shields.io/badge/Product%20gallery-60A5FA?style=for-the-badge"></a>
+  <a href="#how-it-works"><img alt="Follow the architecture" src="https://img.shields.io/badge/Architecture-2DD4BF?style=for-the-badge"></a>
+  <a href="#last-minute-interview-cheat-sheet"><img alt="Open interview cheat sheet" src="https://img.shields.io/badge/Interview%20cheat%20sheet-FBBF24?style=for-the-badge"></a>
 </p>
 
-![LiveLens landing page with the eye logo and demo entry point](reports/phase5/landing.png)
+LiveLens turns public signals and synthetic events into a workspace for finding trends and tracing answers back to evidence. **Try it in the browser:** [compare topics](https://dhroovs.github.io/LiveLens/#topics), [search for solar](https://dhroovs.github.io/LiveLens/#search), or [inspect a Copilot citation](https://dhroovs.github.io/LiveLens/#copilot).
 
-LiveLens collects approved public signals or deterministic synthetic events, preserves a replayable archive, and turns the records into searchable evidence and analytical views. The web workspace lets a reviewer inspect volume, sentiment and topics, then follow an AI answer back to a cited record.
-
-| Edition | What you can try |
-| --- | --- |
-| [GitHub Pages recruiter demo](https://dhroovs.github.io/LiveLens/) | Explore 97 synthetic events across five topics, compare topics, switch themes, search replay titles and view a recorded CPU-generated answer |
-| Local engineering workspace | Query FastAPI, run lexical or hybrid search, generate interval reports, inspect quality and use extractive or optional local CPU Copilot responses |
-| Local engineering stack | Exercise ingestion, Kafka, Spark, PostgreSQL, model evaluation, Airflow, dbt, Prometheus and Grafana with the phase guides |
-
-GitHub Pages serves a static replay. Kafka, Spark, PostgreSQL, Airflow, inference and observability run as separate local services.
+The public build uses synthetic replay and a recorded AI answer. The [local edition](#run-locally) adds FastAPI search and reporting, optional CPU inference, and the separately runnable engineering stack.
 
 ## Product gallery
 
-The screenshots come from browser tests against the working application. Select an image to view it at full resolution.
+<table>
+  <tr>
+    <td width="65%"><a href="reports/phase5/overview.png"><img src="reports/phase5/overview.png" alt="Intelligence overview with event volume, ranked topics, and sentiment"></a></td>
+    <td width="35%"><a href="reports/phase5/mobile.png"><img src="reports/phase5/mobile.png" alt="Mobile workspace and navigation"></a></td>
+  </tr>
+  <tr><td><strong>Signal overview</strong> · Daily volume, ranked topics and sentiment.</td><td><strong>Mobile workspace</strong> · The same overview at 390 px.</td></tr>
+</table>
 
-### Monitor signals and sentiment
+<details>
+<summary><strong>Open the landing page and topic exploration gallery</strong></summary>
 
-| Intelligence overview | Event replay on mobile |
-| --- | --- |
-| [![Overview charts, radar of topic counts, recent events and sentiment](reports/phase5/overview.png)](reports/phase5/overview.png) | [![Responsive overview and navigation on a phone-width viewport](reports/phase5/mobile.png)](reports/phase5/mobile.png) |
-| Daily volume, ranked topics, recent records and VADER sentiment mix | The workspace at a 390 px viewport |
+| Landing page | Topic drill-down and comparison | Search results |
+| --- | --- | --- |
+| [![LiveLens landing page](reports/phase5/landing.png)](reports/phase5/landing.png) | [![Clean energy topic comparison](reports/phase5/topics.png)](reports/phase5/topics.png) | [![Solar megawatts search](reports/phase5/search.png)](reports/phase5/search.png) |
 
-### Explore topics and search evidence
+</details>
 
-| Topic comparison | Hybrid search |
-| --- | --- |
-| [![Clean energy topic details and comparison](reports/phase5/topics.png)](reports/phase5/topics.png) | [![Evidence results for a solar megawatts query](reports/phase5/search.png)](reports/phase5/search.png) |
-| Drill down to records and compare event volumes | Search the snapshot and inspect retrieved excerpts |
+<details>
+<summary><strong>Open the Copilot and reporting gallery</strong></summary>
 
-### Ask Lens AI and generate reports
+| Dark-mode Copilot | CPU-generated answer | Interval report |
+| --- | --- | --- |
+| [![Extractive answer and evidence](reports/phase5/copilot.png)](reports/phase5/copilot.png) | [![SmolLM2 answer citing 40 megawatts](reports/phase5/cpu-answer.png)](reports/phase5/cpu-answer.png) | [![Generated UTC interval report](reports/phase5/report.png)](reports/phase5/report.png) |
 
-| Cited Copilot response | Interval report |
-| --- | --- |
-| [![Dark-mode Copilot answer with evidence citations](reports/phase5/copilot.png)](reports/phase5/copilot.png) | [![Generated UTC interval report and JSON link](reports/phase5/report.png)](reports/phase5/report.png) |
-| Extractive response with event-linked citations | Reproducible JSON report tied to the snapshot |
+</details>
 
-[![Local SmolLM2 CPU Copilot response citing the 40-megawatt result](reports/phase5/cpu-answer.png)](reports/phase5/cpu-answer.png)
-
-The CPU browser test verified the expected **40-megawatt** answer and a supporting citation on the small Phase 4 fixture.
-
-### Inspect data and operations
+<details>
+<summary><strong>Open the operations and evaluation gallery</strong></summary>
 
 | Pipeline health | Source coverage |
 | --- | --- |
-| [![Bronze, Silver, evidence and workspace stages with API health](reports/phase5/pipeline.png)](reports/phase5/pipeline.png) | [![Observed simulator source and its event count](reports/phase5/sources.png)](reports/phase5/sources.png) |
-| Processing stages and the current API health probe | Sources represented in the selected snapshot |
+| [![Evidence pipeline and readiness](reports/phase5/pipeline.png)](reports/phase5/pipeline.png) | [![Observed sources and event counts](reports/phase5/sources.png)](reports/phase5/sources.png) |
 
 | Model evaluation | Snapshot quality |
 | --- | --- |
-| [![Model lab with held-out sentiment macro F1 by model](reports/phase5/model-lab.png)](reports/phase5/model-lab.png) | [![Quality checks for timestamps, classifications and chunk counts](reports/phase5/quality.png)](reports/phase5/quality.png) |
-| Recorded TweetEval results, separate from dashboard sentiment | Event, chunk and timestamp validation summaries |
+| [![Sentiment models compared by macro F1](reports/phase5/model-lab.png)](reports/phase5/model-lab.png) | [![Snapshot validation checks](reports/phase5/quality.png)](reports/phase5/quality.png) |
+
+</details>
 
 ## How it works
 
@@ -95,6 +75,14 @@ flowchart LR
     L --> N[Prometheus and Grafana]
     O[Airflow] --> J
     O --> I
+    classDef collect fill:#FCE7F3,stroke:#BE185D,color:#500724
+    classDef stream fill:#DBEAFE,stroke:#1D4ED8,color:#172554
+    classDef intelligence fill:#CCFBF1,stroke:#0F766E,color:#042F2E
+    classDef explore fill:#FEF3C7,stroke:#B45309,color:#451A03
+    class A,B,C collect
+    class D,E,F stream
+    class G,H,I,J,K,N,O intelligence
+    class L,M explore
 ```
 
 | Phase | What it adds | Walkthrough |
@@ -160,6 +148,9 @@ The benchmark reports record their inputs and environment. Treat the tiny Copilo
 
 ## Repository guide
 
+<details>
+<summary><strong>See where things live in the repository</strong></summary>
+
 | Path | Contents |
 | --- | --- |
 | [`src/livelens/`](src/livelens/) | Ingestion, streaming, model and evidence services |
@@ -171,6 +162,8 @@ The benchmark reports record their inputs and environment. Treat the tiny Copilo
 | [`docs/`](docs/) | Phase guides, architecture, runbooks and portfolio materials |
 
 Run `python -m ruff check .`, `python -m ruff format --check .` and `python -m pytest -q` in the pinned environment. GitHub Actions builds and tests the web workspace and publishes the static replay to Pages.
+
+</details>
 
 ## Portfolio and interview resources
 

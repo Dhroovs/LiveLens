@@ -619,6 +619,28 @@ function Landing({ enter }: { enter: () => void }) {
             />
           </div>
         </div>
+        <nav className="feature-tour" aria-label="Explore LiveLens">
+          <a href="#feed">
+            <Radio size={20} />
+            <strong>Follow the feed</strong>
+            <span>Browse archived signals</span>
+          </a>
+          <a href="#topics">
+            <TrendingUp size={20} />
+            <strong>Compare topics</strong>
+            <span>See what drew attention</span>
+          </a>
+          <a href="#search">
+            <Search size={20} />
+            <strong>Search evidence</strong>
+            <span>Find the source records</span>
+          </a>
+          <a href="#copilot">
+            <Sparkles size={20} />
+            <strong>Open Lens AI</strong>
+            <span>Inspect a cited answer</span>
+          </a>
+        </nav>
       </div>
     </main>
   );
