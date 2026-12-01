@@ -180,3 +180,76 @@ Run `python -m ruff check .`, `python -m ruff format --check .` and `python -m p
 - [Phase 5 completion report and limitations](reports/phase5/COMPLETION_REPORT.md)
 
 LiveLens is a portfolio project built with AI assistance. The local environment is intended for a trusted workstation. Source credentials, model binaries and generated live datasets stay outside the repository.
+
+## Last-minute interview cheat sheet
+
+**Memorize the five verbs: collect → stream → enrich → explain → present.**
+
+### The five phases in plain English
+
+| Phase | What goes in | What comes out | What to say |
+| --- | --- | --- | --- |
+| **1 · Collect** | Approved public records or synthetic events | Validated Bronze JSONL and Parquet, rejected records in quarantine, pending delivery in SQLite | “Python puts different source payloads into one event format and saves a replayable copy.” |
+| **2 · Stream** | Events published to Kafka | Spark-validated Silver facts, PostgreSQL receipts and event-time aggregates | “Kafka carries the events. Spark processes them in small batches, and PostgreSQL records what was processed.” |
+| **3 · Enrich** | Validated events and versioned models | Sentiment, other NLP labels and embeddings | “An independent worker adds model results. Each result keeps its model revision so we can compare versions or replay safely.” |
+| **4 · Explain** | Bronze evidence and Silver facts with predictions | Searchable evidence, cited Copilot answers, Gold analytics and reports | “Hybrid search finds relevant records before the Copilot answers. Airflow schedules jobs, dbt builds analytical views, and monitoring shows when the API goes down.” |
+| **5 · Present** | FastAPI responses or bundled synthetic replay data | React dashboard, topic comparison, search, reports and evidence cards | “The browser lets someone explore the data and click through to the evidence behind an answer. The public demo uses a replay and a recorded AI example.” |
+
+### Flow map 1 · Follow one event
+
+```text
+Source or simulator
+  │
+  ▼
+1. Python validates the event ── rejected records → quarantine
+  ├─ saves the original validated event → Bronze archive
+  └─ publishes from the SQLite outbox → Kafka
+                                        │
+                                        ▼
+2. Spark validates, transforms and aggregates by event time
+  ├─ writes Silver facts and processing receipts
+  └─ publishes validated events
+           │
+           ▼
+3. NLP worker adds versioned sentiment, labels and embeddings
+           │
+           ▼
+4. dbt builds Gold views from Silver facts and predictions
+           │
+           ▼
+5. FastAPI serves analytics → React dashboard shows trends
+```
+
+**Remember the layers.** Bronze is the replayable archive, Silver is the cleaned event data, and Gold is the analytical layer. **Remember the retry.** If Kafka publication fails, the SQLite outbox retains the pending work. If an Airflow refresh fails, the task can retry, and reports retain the snapshot ID used to build them.
+
+### Flow map 2 · Follow one Copilot question
+
+```text
+Bronze archive → versioned evidence snapshot
+                           │
+Question from browser ──────┤
+                           ▼
+          Lexical + vector retrieval → ranked evidence excerpts
+                           │
+                           ▼
+          Extractive response or optional local CPU model
+                           │
+                           ▼
+          Validate citation IDs → answer + evidence cards
+```
+
+**Say this if asked what makes it RAG.** “The system retrieves evidence before generating a response, then checks that cited IDs came from the retrieved records. I can open the evidence to check whether it actually supports the answer.”
+
+### 30-second answer to “Tell me about your project”
+
+> LiveLens turns social signals into a dashboard and a searchable evidence archive. Python validates the inputs and saves a replayable copy. Kafka and Spark process the stream, and an independent NLP worker adds sentiment and embeddings. FastAPI serves a React workspace where I can compare topics or ask Lens AI a question and inspect its sources. The public demo uses synthetic replay, and the engineering stack runs locally.
+
+### Five follow-up answers worth remembering
+
+- **Why Kafka and Spark?** Kafka keeps an ordered log within each partition. Spark reads that log and handles transformations, micro-batches and event-time windows.
+- **What happens on replay?** Stable event and prediction IDs let the writers recognize work already done. In the audit, 12 events produced 108 predictions, and a second pass produced zero new predictions.
+- **How did you evaluate sentiment?** I compared macro F1 on the same 600 held-out English TweetEval examples. RoBERTa scored 0.707 and VADER scored 0.517. The demo dashboard uses VADER for its snapshot sentiment summary.
+- **Does a valid citation mean the answer is correct?** Citation validation checks that the reference exists in retrieved evidence. In the four-question CPU benchmark, all four citation IDs were valid and two answers were correct.
+- **What is live on GitHub?** GitHub Pages serves the React recruiter demo with synthetic replay, browser-side title search and a recorded CPU answer. The streaming services, database and inference run locally.
+
+**If you have two minutes to demo it:** open **Overview → Clean energy → Semantic explorer**, search **solar**, and show the answer and supporting record in **Lens AI**. Close by explaining which parts were running locally and which parts the public replay demonstrates.
