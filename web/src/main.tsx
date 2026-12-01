@@ -63,7 +63,12 @@ const fmt = new Intl.NumberFormat("en");
 function Logo() {
   return (
     <span className="brand">
-      <img src="/lens.svg" alt="" width="33" height="33" />
+      <img
+        src={import.meta.env.BASE_URL + "lens.svg"}
+        alt=""
+        width="33"
+        height="33"
+      />
       Live<span>Lens</span>
     </span>
   );
@@ -605,9 +610,13 @@ function Landing({ enter }: { enter: () => void }) {
                 </span>
               </div>
             </div>
-            <div className="orb">
-              <AudioLines size={90} strokeWidth={1} />
-            </div>
+            <img
+              className="hero-lens"
+              src={import.meta.env.BASE_URL + "lens.svg"}
+              alt=""
+              width="145"
+              height="145"
+            />
           </div>
         </div>
       </div>
@@ -662,7 +671,7 @@ function Models() {
   const [runs, setRuns] = useState<{ model: string; macro_f1: number }[]>(),
     [error, setError] = useState("");
   useEffect(() => {
-    fetch("/model-evaluation.json")
+    fetch(import.meta.env.BASE_URL + "model-evaluation.json")
       .then((r) => {
         if (!r.ok) throw new Error("Benchmark unavailable");
         return r.json();

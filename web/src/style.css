@@ -705,18 +705,10 @@ td:first-child {
 .hero-stages svg {
   width: 15px;
 }
-.orb {
+.hero-lens {
   width: 145px;
   height: 145px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: #a5bcff;
-  border: 1px solid #4865a1;
-  box-shadow:
-    0 0 0 15px #4764a124,
-    0 0 0 33px #4764a11c,
-    inset 0 0 40px #4068bc61;
+  filter: drop-shadow(0 8px 24px #c9449470);
   flex: none;
 }
 @media (max-width: 1000px) {
@@ -795,15 +787,9 @@ td:first-child {
   .pipeline {
     grid-template-columns: 1fr 1fr;
   }
-  .orb {
+  .hero-lens {
     width: 66px;
     height: 66px;
-    box-shadow:
-      0 0 0 8px #4764a124,
-      0 0 0 15px #4764a11c;
-  }
-  .orb svg {
-    width: 42px;
   }
   .hero-graphic {
     padding: 14px;

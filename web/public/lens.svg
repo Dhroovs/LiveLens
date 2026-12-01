@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#1464f4"/><circle cx="24" cy="24" r="14" fill="none" stroke="white" stroke-width="2"/><path d="M12 25h7l3-7 4 12 3-5h7" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="lid" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ff82cd"/>
+      <stop offset="1" stop-color="#ec359d"/>
+    </linearGradient>
+    <radialGradient id="iris" cx=".42" cy=".38" r=".66">
+      <stop stop-color="#b3f3ff"/>
+      <stop offset=".65" stop-color="#4baff5"/>
+      <stop offset="1" stop-color="#3156db"/>
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="17" fill="#111937" stroke="#465085" stroke-width="2"/>
+  <path d="M8 32c7-11 15-16 24-16s17 5 24 16c-7 11-15 16-24 16S15 43 8 32Z" fill="#222247" stroke="url(#lid)" stroke-width="3.8" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="12.7" fill="url(#iris)" stroke="#9cdbff" stroke-width="1"/>
+  <circle cx="32" cy="32" r="9.7" fill="none" stroke="#e0faff" stroke-width="2" stroke-dasharray="1.25 2.5" opacity=".84"/>
+  <circle cx="32" cy="32" r="6.9" fill="#101431"/>
+  <circle cx="34.6" cy="29.1" r="2.35" fill="#fff"/>
+  <circle cx="29.2" cy="35" r="1" fill="#9aeaff"/>
+</svg>

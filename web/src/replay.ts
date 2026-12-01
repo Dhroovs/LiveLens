@@ -9,7 +9,7 @@ let pending: Promise<Fixture> | undefined;
 export const staticDemo = import.meta.env.VITE_STATIC_DEMO === "1";
 
 export async function replay(path: string, body?: object): Promise<unknown> {
-  pending ??= fetch("/demo.json")
+  pending ??= fetch(import.meta.env.BASE_URL + "demo.json")
     .then((response) => {
       if (!response.ok) throw new Error("Replay fixture unavailable.");
       return response.json();

@@ -37,12 +37,20 @@ test("guest workspace with real API, topic drill-down, theme and citations", asy
   await expect(
     page.getByRole("heading", { name: "Compare topics" }),
   ).toBeVisible();
+  await page.screenshot({
+    path: "../reports/phase5/topics.png",
+    fullPage: true,
+  });
   await page.getByRole("link", { name: "Semantic explorer" }).click();
   await page.getByLabel("Search query").fill("solar megawatts");
   await page.getByRole("button", { name: "Search", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: /solar facility/i }).first(),
   ).toBeVisible();
+  await page.screenshot({
+    path: "../reports/phase5/search.png",
+    fullPage: true,
+  });
   await page.getByRole("link", { name: "Lens AI" }).click();
   await page
     .getByLabel("Question")
@@ -61,14 +69,34 @@ test("guest workspace with real API, topic drill-down, theme and citations", asy
   await expect(
     page.getByRole("link", { name: "Open report JSON" }),
   ).toBeVisible();
+  await page.screenshot({
+    path: "../reports/phase5/report.png",
+    fullPage: true,
+  });
   await page.getByRole("link", { name: "Pipeline" }).click();
   await expect(page.getByText("API ready", { exact: true })).toBeVisible();
+  await page.screenshot({
+    path: "../reports/phase5/pipeline.png",
+    fullPage: true,
+  });
   await page.getByRole("link", { name: "Sources" }).click();
   await expect(page.getByText("97 events", { exact: true })).toBeVisible();
+  await page.screenshot({
+    path: "../reports/phase5/sources.png",
+    fullPage: true,
+  });
   await page.getByRole("link", { name: "Model lab" }).click();
   await expect(page.getByRole("cell", { name: "0.707" })).toBeVisible();
+  await page.screenshot({
+    path: "../reports/phase5/model-lab.png",
+    fullPage: true,
+  });
   await page.getByRole("link", { name: "Data quality" }).click();
   await expect(page.getByText("Timestamp pass rate")).toBeVisible();
+  await page.screenshot({
+    path: "../reports/phase5/quality.png",
+    fullPage: true,
+  });
   expect(errors).toEqual([]);
 });
 test("mobile viewport and navigation", async ({ page }) => {
