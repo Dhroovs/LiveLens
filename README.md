@@ -9,50 +9,85 @@
   <a href="#last-minute-interview-cheat-sheet"><img alt="Open interview cheat sheet" src="https://img.shields.io/badge/Interview%20cheat%20sheet-FBBF24?style=for-the-badge"></a>
 </p>
 
-LiveLens turns public signals and synthetic events into a workspace for finding trends and tracing answers back to evidence. **Try it in the browser:** [compare topics](https://dhroovs.github.io/LiveLens/#topics), [search for solar](https://dhroovs.github.io/LiveLens/#search), or [inspect a Copilot citation](https://dhroovs.github.io/LiveLens/#copilot).
+LiveLens collects social signals, shows what people are talking about, and lets you open the evidence behind a Copilot answer.
 
-The public build uses synthetic replay and a recorded AI answer. The [local edition](#run-locally) adds FastAPI search and reporting, optional CPU inference, and the separately runnable engineering stack.
+1. [Try the public demo](https://dhroovs.github.io/LiveLens/#overview). Open **Topics**, compare two topics, then search for **solar** and inspect the recorded answer in **Lens AI**.
+2. [Run locally](#run-locally) to generate reports, query the evidence API, and optionally run a CPU model.
+3. [Follow the five phases](#how-it-works) or jump to the [interview cheat sheet](#last-minute-interview-cheat-sheet).
+
+The public demo replays synthetic data. The engineering services and model inference run locally.
 
 ## Product gallery
 
+**18 screenshots from the working app.** Click any image to see the full capture.
+
 <table>
   <tr>
-    <td width="65%"><a href="reports/phase5/overview.png"><img src="reports/phase5/overview.png" alt="Intelligence overview with event volume, ranked topics, and sentiment"></a></td>
-    <td width="35%"><a href="reports/phase5/mobile.png"><img src="reports/phase5/mobile.png" alt="Mobile workspace and navigation"></a></td>
+    <td width="50%" align="center"><a href="reports/phase5/landing.png"><img src="reports/phase5/gallery/landing.jpg" alt="Landing and feature tour"></a><br><strong>Landing and feature tour</strong></td>
+    <td width="50%" align="center"><a href="reports/phase5/overview.png"><img src="reports/phase5/gallery/overview.jpg" alt="Overview · light mode"></a><br><strong>Overview · light mode</strong></td>
   </tr>
-  <tr><td><strong>Signal overview</strong> · Daily volume, ranked topics and sentiment.</td><td><strong>Mobile workspace</strong> · The same overview at 390 px.</td></tr>
+  <tr>
+    <td width="50%" align="center"><a href="reports/phase5/overview-dark.png"><img src="reports/phase5/gallery/overview-dark.jpg" alt="Overview · dark mode"></a><br><strong>Overview · dark mode</strong></td>
+    <td width="50%" align="center"><a href="reports/phase5/event-feed.png"><img src="reports/phase5/gallery/event-feed.jpg" alt="Event feed"></a><br><strong>Event feed</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="reports/phase5/topics.png"><img src="reports/phase5/gallery/topics.jpg" alt="Topic comparison"></a><br><strong>Topic comparison</strong></td>
+    <td width="50%" align="center"><a href="reports/phase5/sentiment-view.png"><img src="reports/phase5/gallery/sentiment-view.jpg" alt="Sentiment breakdown"></a><br><strong>Sentiment breakdown</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="reports/phase5/search.png"><img src="reports/phase5/gallery/search.jpg" alt="Hybrid search results"></a><br><strong>Hybrid search results</strong></td>
+    <td width="50%" align="center"><a href="reports/phase5/search-empty.png"><img src="reports/phase5/gallery/search-empty.jpg" alt="Search with no results"></a><br><strong>Search with no results</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="reports/phase5/copilot.png"><img src="reports/phase5/gallery/copilot.jpg" alt="Local Copilot citations"></a><br><strong>Local Copilot citations</strong></td>
+    <td width="50%" align="center"><a href="reports/phase5/public-copilot.png"><img src="reports/phase5/gallery/public-copilot.jpg" alt="Public replay answer"></a><br><strong>Public replay answer</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="reports/phase5/cpu-answer.png"><img src="reports/phase5/gallery/cpu-answer.jpg" alt="Verified CPU model answer"></a><br><strong>Verified CPU model answer</strong></td>
+    <td width="50%" align="center"><a href="reports/phase5/report.png"><img src="reports/phase5/gallery/report.jpg" alt="Generated interval report"></a><br><strong>Generated interval report</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="reports/phase5/pipeline.png"><img src="reports/phase5/gallery/pipeline.jpg" alt="Pipeline and API health"></a><br><strong>Pipeline and API health</strong></td>
+    <td width="50%" align="center"><a href="reports/phase5/sources.png"><img src="reports/phase5/gallery/sources.jpg" alt="Source coverage"></a><br><strong>Source coverage</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="reports/phase5/model-lab.png"><img src="reports/phase5/gallery/model-lab.jpg" alt="Model evaluation"></a><br><strong>Model evaluation</strong></td>
+    <td width="50%" align="center"><a href="reports/phase5/quality.png"><img src="reports/phase5/gallery/quality.jpg" alt="Data quality checks"></a><br><strong>Data quality checks</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="reports/phase5/mobile-landing.png"><img src="reports/phase5/gallery/mobile-landing.jpg" alt="Mobile landing page"></a><br><strong>Mobile landing page</strong></td>
+    <td width="50%" align="center"><a href="reports/phase5/mobile.png"><img src="reports/phase5/gallery/mobile.jpg" alt="Mobile dashboard"></a><br><strong>Mobile dashboard</strong></td>
+  </tr>
 </table>
 
-<details>
-<summary><strong>Open the landing page and topic exploration gallery</strong></summary>
+## Run locally
 
-| Landing page | Topic drill-down and comparison | Search results |
-| --- | --- | --- |
-| [![LiveLens landing page](reports/phase5/landing.png)](reports/phase5/landing.png) | [![Clean energy topic comparison](reports/phase5/topics.png)](reports/phase5/topics.png) | [![Solar megawatts search](reports/phase5/search.png)](reports/phase5/search.png) |
+Install **Python 3.13** and **Node 22**, then clone this repository. The workspace starts with synthetic data and requires no source credentials.
 
-</details>
+**PowerShell**
 
-<details>
-<summary><strong>Open the Copilot and reporting gallery</strong></summary>
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-phase4.txt
+.\.venv\Scripts\python.exe -m pip install --no-deps -e .
+Push-Location web
+npm.cmd ci
+npm.cmd run build
+Pop-Location
+.\.venv\Scripts\python.exe scripts/phase5_serve.py
+```
 
-| Dark-mode Copilot | CPU-generated answer | Interval report |
-| --- | --- | --- |
-| [![Extractive answer and evidence](reports/phase5/copilot.png)](reports/phase5/copilot.png) | [![SmolLM2 answer citing 40 megawatts](reports/phase5/cpu-answer.png)](reports/phase5/cpu-answer.png) | [![Generated UTC interval report](reports/phase5/report.png)](reports/phase5/report.png) |
+**Bash**
 
-</details>
+```bash
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements-phase4.txt
+.venv/bin/python -m pip install --no-deps -e .
+(cd web && npm ci && npm run build)
+.venv/bin/python scripts/phase5_serve.py
+```
 
-<details>
-<summary><strong>Open the operations and evaluation gallery</strong></summary>
-
-| Pipeline health | Source coverage |
-| --- | --- |
-| [![Evidence pipeline and readiness](reports/phase5/pipeline.png)](reports/phase5/pipeline.png) | [![Observed sources and event counts](reports/phase5/sources.png)](reports/phase5/sources.png) |
-
-| Model evaluation | Snapshot quality |
-| --- | --- |
-| [![Sentiment models compared by macro F1](reports/phase5/model-lab.png)](reports/phase5/model-lab.png) | [![Snapshot validation checks](reports/phase5/quality.png)](reports/phase5/quality.png) |
-
-</details>
+Open **http://127.0.0.1:8085/**. With the same server running, FastAPI publishes its schema and interactive documentation at **http://127.0.0.1:8085/docs**. Use the [Phase 5 walkthrough](docs/phases/phase-5.md) to load another evidence snapshot or build the public replay. Use the earlier guides to bring up individual infrastructure components.
 
 ## How it works
 
@@ -93,44 +128,7 @@ flowchart LR
 | 4 · RAG and operations | Evidence snapshots, hybrid retrieval, citation validation, read-only analytics, Airflow, dbt and monitoring | [Operations guide](docs/phases/phase-4.md) |
 | 5 · Product | React and TypeScript workspace, replay site, browser tests and portfolio documentation | [Workspace guide](docs/phases/phase-5.md) |
 
-The SQLite outbox keeps pending publication work recoverable. Kafka acknowledges publication independently of the Bronze write. Spark records Silver processing receipts, and the AI consumer uses stable prediction identities so replay can be measured. Evidence snapshots and interval reports are content-addressed. The Copilot validates citation IDs against its retrieved evidence, and the local SQL explorer backend compiles known intents into parameterized read-only queries.
-
-## Run locally
-
-Install **Python 3.13** and **Node 22**, then clone this repository. The workspace starts with synthetic data and requires no source credentials.
-
-**PowerShell**
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-phase4.txt
-.\.venv\Scripts\python.exe -m pip install --no-deps -e .
-Push-Location web
-npm.cmd ci
-npm.cmd run build
-Pop-Location
-.\.venv\Scripts\python.exe scripts/phase5_serve.py
-```
-
-**Bash**
-
-```bash
-python3.13 -m venv .venv
-.venv/bin/python -m pip install -r requirements-phase4.txt
-.venv/bin/python -m pip install --no-deps -e .
-(cd web && npm ci && npm run build)
-.venv/bin/python scripts/phase5_serve.py
-```
-
-Open **http://127.0.0.1:8085/**. With the same server running, FastAPI publishes its schema and interactive documentation at **http://127.0.0.1:8085/docs**. Use the [Phase 5 walkthrough](docs/phases/phase-5.md) to load another evidence snapshot or build the public replay. Use the earlier guides to bring up individual infrastructure components.
-
-### Five-minute walkthrough
-
-1. Select **Explore the demo** and inspect volume, sentiment and trending topics.
-2. Open **Clean energy**, inspect its records and compare it with another topic.
-3. Search for **solar megawatts**, then ask **How many megawatts did the solar facility reach?** in Lens AI.
-4. Check the evidence cards and generate the January 1–8, 2026 report in the local workspace.
-5. Open Pipeline, Data quality and Model lab to see the readiness probe, validation counts and held-out evaluation.
+Bronze keeps the replayable archive, Silver holds validated events, and Gold provides analytical views. The bottom-page cheat sheet follows one event and one Copilot question from start to finish.
 
 ## Engineering results
 
