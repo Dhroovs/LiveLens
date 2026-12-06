@@ -233,7 +233,7 @@ Question from browser ──────┤
 
 ### 30-second answer to “Tell me about your project”
 
-> LiveLens turns social signals into a dashboard and a searchable evidence archive. Python validates the inputs and saves a replayable copy. Kafka and Spark process the stream, and an independent NLP worker adds sentiment and embeddings. FastAPI serves a React workspace where I can compare topics or ask Lens AI a question and inspect its sources. The public demo uses synthetic replay, and the engineering stack runs locally.
+> LiveLens turns social signals into a dashboard and a searchable evidence archive. Python validates the inputs and saves a replayable copy. Kafka and Spark process the stream, and an independent NLP worker adds sentiment and embeddings. FastAPI serves a React workspace where I can compare topics or ask Lens AI a question and inspect its sources. The public demo uses synthetic replay, and the engineering stack runs locally..
 
 ### Five follow-up answers worth remembering
 
