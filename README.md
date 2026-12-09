@@ -211,7 +211,7 @@ Source or simulator
 5. FastAPI serves analytics → React dashboard shows trends
 ```
 
-**Remember the layers.** Bronze is the replayable archive, Silver is the cleaned event data, and Gold is the analytical layer. **Remember the retry.** If Kafka publication fails, the SQLite outbox retains the pending work. If an Airflow refresh fails, the task can retry, and reports retain the snapshot ID used to build them.
+**Remember the layers.** Bronze is the replayable archive, Silver is the cleaned event data, and Gold is the analytical layer. **Remember the retry.** If Kafka publication fails, the SQLite outbox retains the pending work. If an Airflow refresh fails, the task can retry, and reports retain the snapshot ID used to build them..
 
 ### Flow map 2 · Follow one Copilot question
 
