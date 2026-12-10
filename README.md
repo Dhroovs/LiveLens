@@ -229,7 +229,7 @@ Question from browser ──────┤
           Validate citation IDs → answer + evidence cards
 ```
 
-**Say this if asked what makes it RAG.** “The system retrieves evidence before generating a response, then checks that cited IDs came from the retrieved records. I can open the evidence to check whether it actually supports the answer.”
+**Say this if asked what makes it RAG.** “The system retrieves evidence before generating a response, then checks that cited IDs came from the retrieved records. I can open the evidence to check whether it actually supports the answer..”
 
 ### 30-second answer to “Tell me about your project”
 
