@@ -163,7 +163,7 @@ Run `python -m ruff check .`, `python -m ruff format --check .` and `python -m p
 
 </details>
 
-## Portfolio and interview resources
+## Portfolio and interview resources:
 
 - [Master study guide](docs/learning/LIVELENS_MASTER_STUDY_GUIDE.md)
 - [Interview kit and seven-day revision plan](docs/learning/PHASE_5_INTERVIEW_KIT.md)
