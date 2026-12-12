@@ -144,7 +144,7 @@ Bronze keeps the replayable archive, Silver holds validated events, and Gold pro
 
 The benchmark reports record their inputs and environment. Treat the tiny Copilot fixture as an integration and relevance check. A valid citation identifies the retrieved record and still requires checking whether that record supports the answer.
 
-## Repository guide
+## Repository guide:
 
 <details>
 <summary><strong>See where things live in the repository</strong></summary>
